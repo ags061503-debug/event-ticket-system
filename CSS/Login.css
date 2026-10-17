@@ -1,0 +1,181 @@
+/* Reset CSS căn bản */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Nền tối phía sau */
+body {
+  background-color: #1a2321;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+/* Khung Modal đăng nhập */
+.modal-container {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Header màu xanh lá */
+.modal-header {
+  background-color: #27ae60;
+  color: #ffffff;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.modal-header h2 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.close-btn {
+  background: rgba(255, 255, 255, 0.25);
+  border: none;
+  color: #ffffff;
+  font-size: 20px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: background-color 0.2s;
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* Thân Modal chứa ô nhập liệu */
+.modal-body {
+  padding: 28px 24px 20px 24px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 13px 40px 13px 14px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 15px;
+  outline: none;
+  color: #333333;
+  transition: border-color 0.2s;
+}
+
+.input-group input::placeholder {
+  color: #b0b0b0;
+}
+
+.input-group input:focus {
+  border-color: #27ae60;
+}
+
+.input-icon {
+  position: absolute;
+  right: 14px;
+  color: #a0a0a0;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Nút Tiếp tục */
+.submit-btn {
+  width: 100%;
+  padding: 13px;
+  background-color: #e0e0e0;
+  color: #757575;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 6px;
+  margin-bottom: 24px;
+  transition: background-color 0.2s;
+}
+
+.submit-btn:hover {
+  background-color: #d6d6d6;
+}
+
+/* Liên kết dưới nút bấm */
+.form-footer {
+  text-align: center;
+}
+
+.forgot-password {
+  margin-bottom: 16px;
+}
+
+.forgot-password a {
+  color: #828282;
+  font-size: 15px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.forgot-password a:hover {
+  text-decoration: underline;
+}
+
+.register-redirect {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 15px;
+}
+
+.register-redirect span {
+  color: #a0a0a0;
+}
+
+.register-redirect a {
+  color: #27ae60;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.register-redirect a:hover {
+  text-decoration: underline;
+}
