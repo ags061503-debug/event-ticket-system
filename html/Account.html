@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thông tin tài khoản</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../css/Account.css" />
+  </head>
+  <body>
+    <header class="top-bar"></header>
+    <div class="account-container">
+      <div class="breadcrumb">
+        <a href="#">Trang chủ</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span>Thông tin tài khoản</span>
+      </div>
+      <div class="account-layout">
+        <aside class="sidebar">
+          <div class="user-dropdown">
+            <div class="avatar-sm" id="user-avatar-sm-container">
+              <img src="" alt="Ảnh đại diện" id="user-avatar-sm-img" hidden />
+              <i
+                class="fa-regular fa-user avatar-placeholder"
+                aria-hidden="true"
+              ></i>
+            </div>
+            <div class="user-info-sm">
+              <span class="label">Tài khoản của</span>
+              <span class="username" id="user-name-dropdown">User Name</span>
+            </div>
+            <i class="fa-solid fa-chevron-down dropdown-icon"></i>
+          </div>
+          <nav class="sidebar-menu">
+            <a href="#" class="menu-item active">
+              <i class="fa-regular fa-user"></i>
+              <span>Cài đặt tài khoản</span>
+              <i class="fa-solid fa-chevron-right arrow"></i>
+            </a>
+            <a href="#" class="menu-item">
+              <i class="fa-solid fa-receipt"></i>
+              <span>Đơn hàng của tôi</span>
+              <i class="fa-solid fa-chevron-right arrow"></i>
+            </a>
+            <a href="#" class="menu-item">
+              <i class="fa-regular fa-calendar-check"></i>
+              <span>Sự kiện của tôi</span>
+            </a>
+          </nav>
+        </aside>
+        <main class="main-content">
+          <div class="profile-header">
+            <div class="avatar-lg" id="user-avatar-lg-container">
+              <img src="" alt="Ảnh đại diện" id="user-avatar-lg-img" hidden />
+              <i
+                class="fa-regular fa-user avatar-placeholder"
+                aria-hidden="true"
+              ></i>
+            </div>
+            <div class="profile-name">
+              <span id="user-name-display">User Name</span>
+              <i class="fa-solid fa-pen edit-icon" title="Chỉnh sửa"></i>
+            </div>
+          </div>
+          <div class="content-section">
+            <div class="section-header">
+              <h3>Đang theo dõi</h3>
+              <a href="#" class="explore-link">
+                Khám phá thêm <i class="fa-solid fa-chevron-right"></i>
+              </a>
+            </div>
+            <p class="empty-text">Bạn chưa có danh sách theo dõi</p>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
