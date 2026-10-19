@@ -4,12 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Đăng nhập</title>
-    <!-- Nhúng FontAwesome để dùng các icon thông tin, ẩn/hiện mật khẩu, nút đóng -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
-    <link rel="stylesheet" href="../css/Login.css" />
+    <link rel="stylesheet" href="../assets/css/Login.css" />
   </head>
   <body>
     <!-- Overlay phủ mờ nền -->
@@ -52,12 +51,13 @@
 
               <div class="register-redirect">
                 <span>Chưa có tài khoản?</span>
-                <a href="../html/Register.html">Tạo tài khoản ngay</a>
+                <a href="../Register.php">Tạo tài khoản ngay</a>
               </div>
             </div>
           </form>
         </div>
       </div>
     </div>
+    <script src="../assets/js/Login.js"></script>
   </body>
 </html>
