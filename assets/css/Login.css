@@ -3,7 +3,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 /* Nền tối phía sau */
@@ -178,4 +178,25 @@ body {
 
 .register-redirect a:hover {
   text-decoration: underline;
+}
+
+/* Thông báo lỗi dưới ô nhập */
+.error-message {
+  display: block;
+  width: 100%;
+  color: #dc3545;
+  font-size: 13px;
+  line-height: 1.4;
+  margin-top: 5px;
+}
+
+/* Cho phép thông báo lỗi nằm dưới input */
+.input-group {
+  flex-wrap: wrap;
+}
+
+/* Giữ biểu tượng nằm bên trong ô nhập */
+.input-group input {
+  flex: 1;
+  min-width: 0;
 }
