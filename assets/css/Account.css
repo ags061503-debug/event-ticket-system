@@ -1,8 +1,18 @@
+/* =====================================================
+   Account.css - BẢN ĐẦY ĐỦ
+   Dùng thay thế hoàn toàn file cũ, không cần ghép với bản gốc.
+   ===================================================== */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Thuộc tính hidden luôn phải ẩn được phần tử, bất kể display khác */
+[hidden] {
+  display: none !important;
 }
 
 body {
@@ -22,6 +32,8 @@ body {
   margin: 0 auto;
   padding: 20px 24px 60px;
 }
+
+/* ---------- Breadcrumb ---------- */
 
 .breadcrumb {
   display: flex;
@@ -49,6 +61,8 @@ body {
   color: #ffffff;
 }
 
+/* ---------- Bố cục 2 cột ---------- */
+
 .account-layout {
   display: flex;
   gap: 60px;
@@ -58,6 +72,13 @@ body {
   width: 240px;
   flex-shrink: 0;
 }
+
+.main-content {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+/* ---------- Sidebar ---------- */
 
 .user-dropdown {
   display: flex;
@@ -86,17 +107,21 @@ body {
 .user-info-sm {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .user-info-sm .label {
   font-size: 12px;
-  color: #27ae60;
+  color: #ffffff;
 }
 
 .user-info-sm .username {
   font-size: 15px;
   font-weight: 700;
-  color: #27ae60;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .dropdown-icon {
@@ -116,7 +141,7 @@ body {
   align-items: center;
   color: #ffffff;
   text-decoration: none;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
   transition: color 0.2s;
 }
@@ -133,35 +158,29 @@ body {
   color: #ffffff;
 }
 
-.menu-item:hover,
-.menu-item.active {
-  color: #ffffff;
+.menu-item:hover {
+  color: #27ae60;
 }
 
-.main-content {
-  flex-grow: 1;
-  min-width: 0;
+/* Mục đang chọn màu xanh */
+.menu-item.active,
+.menu-item.active .arrow {
+  color: #27ae60;
 }
 
-.profile-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 40px;
-}
+/* ---------- Ảnh đại diện ---------- */
 
 .avatar-lg {
-  width: 100px;
-  height: 100px;
+  width: 128px;
+  height: 128px;
   background-color: #0088cc;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 48px;
+  font-size: 64px;
   font-weight: 500;
   color: #ffffff;
-  margin-bottom: 12px;
   overflow: hidden;
   position: relative;
 }
@@ -175,79 +194,303 @@ body {
   border-radius: 50%;
 }
 
-.avatar-placeholder {
+/* Chữ cái đầu tên trong vòng tròn (khi chưa có ảnh) */
+.avatar-initial {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
   height: 100%;
-  color: #ffffff;
+  line-height: 1;
+  user-select: none;
 }
 
-.avatar-sm .avatar-placeholder {
-  font-size: 17px;
+.avatar-sm .avatar-initial {
+  font-size: 16px;
 }
 
-.avatar-lg .avatar-placeholder {
-  font-size: 44px;
+.avatar-lg .avatar-initial {
+  font-size: 64px;
 }
 
-.profile-name {
+/* Khung bọc để đặt nút camera đè lên góc ảnh
+   (avatar-lg có overflow: hidden nên không đặt nút trong đó được) */
+.avatar-wrap {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.avatar-camera {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 30px;
+  height: 30px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 18px;
-  font-weight: 700;
+  justify-content: center;
+  border: 2px solid #26272b;
+  border-radius: 50%;
+  background-color: #2dc275;
+  color: #ffffff;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
 }
 
-.edit-icon {
-  font-size: 12px;
+.avatar-camera:hover {
+  background-color: #27ae60;
+}
+
+.avatar-remove {
+  margin-bottom: 10px;
+  padding: 0;
+  border: none;
+  background: none;
   color: #9e9e9e;
+  font-size: 13px;
+  text-decoration: underline;
   cursor: pointer;
 }
 
-.edit-icon:hover {
+.avatar-remove:hover {
   color: #ffffff;
 }
 
-.content-section {
-  margin-bottom: 30px;
+.avatar-error {
+  max-width: 300px;
+  margin: 0 0 10px;
+  text-align: center;
 }
 
-.section-header {
+/* ---------- Tiêu đề trang ---------- */
+
+.page-title {
+  font-size: 22px;
+  font-weight: 700;
+  padding-bottom: 16px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid #3a3b40;
+}
+
+.profile-header {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
-  margin-bottom: 12px;
 }
 
-.section-header h3 {
-  font-size: 16px;
+/* Tên và nút bút chì dưới ảnh được ẩn cho giống thiết kế mẫu.
+   Muốn hiện lại thì xóa rule này. */
+.profile-name {
+  display: none;
+}
+
+.profile-hint {
+  max-width: 340px;
+  margin: 0 auto 32px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #ffffff;
+}
+
+/* ---------- Khối thông tin cá nhân ---------- */
+
+.info-form {
+  width: 100%;
+  max-width: 328px;
+  margin: 0 auto;
+}
+
+.info-field {
+  margin-bottom: 24px;
+}
+
+.info-label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
   font-weight: 700;
   color: #ffffff;
 }
 
-.explore-link {
-  color: #27ae60;
-  text-decoration: none;
+.info-field input[type="text"],
+.info-field input[type="tel"],
+.info-field input[type="email"],
+.info-field input[type="date"] {
+  display: block;
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background-color: #f7f8fc;
+  color: #333333;
   font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.info-field input::placeholder {
+  color: #9a9aa5;
+}
+
+/* Chế độ xem: ô chỉ để đọc */
+.info-field input[readonly] {
+  cursor: default;
+}
+
+/* Chế độ chỉnh sửa: ô sửa được có viền, chọn vào thì viền xanh */
+.account-form.is-editing .info-field input:not([readonly]) {
+  border-color: #cfd2de;
+}
+
+.account-form.is-editing .info-field input:not([readonly]):focus {
+  border-color: #27ae60;
+}
+
+.info-field input.invalid {
+  border-color: #ff5b5b !important;
+}
+
+/* Email không cho sửa: nền xám, chữ mờ */
+.info-field.is-locked .info-label {
+  color: #9aa0b4;
+}
+
+.info-field.is-locked input {
+  background-color: #dedee3;
+  color: #9a9aa5;
+}
+
+/* Giới tính */
+.gender-group {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 36px;
 }
 
-.explore-link i {
-  font-size: 11px;
-}
-
-.explore-link:hover {
-  text-decoration: underline;
-}
-
-.empty-text {
-  color: #828282;
+.gender-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 14px;
+  color: #ffffff;
+  cursor: default;
 }
+
+.account-form.is-editing .gender-option {
+  cursor: pointer;
+}
+
+.gender-option input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #2dc275;
+}
+
+/* Radio bị khóa ở chế độ xem: giữ rõ ô đã chọn, làm mờ các ô còn lại */
+.gender-option input[type="radio"]:disabled {
+  opacity: 1;
+}
+
+.gender-option:has(input:disabled:not(:checked)) {
+  opacity: 0.55;
+}
+
+/* ---------- Báo lỗi và thông báo ---------- */
+
+.error-message {
+  display: block;
+  margin-top: 6px;
+  color: #ff6b6b;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.error-message:empty {
+  display: none;
+}
+
+.form-message {
+  padding: 10px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.form-message:empty {
+  display: none;
+}
+
+.form-message.success {
+  background-color: rgba(39, 174, 96, 0.15);
+  color: #5fd48f;
+}
+
+.form-message.error {
+  background-color: rgba(220, 53, 69, 0.15);
+  color: #ff8a95;
+}
+
+/* ---------- Nút ---------- */
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.btn-primary,
+.btn-secondary {
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.btn-primary {
+  flex: 1;
+  border: none;
+  background-color: #2dc275;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: #27ae60;
+}
+
+.btn-secondary {
+  border: 1px solid #5a5b60;
+  background: transparent;
+  color: #ffffff;
+}
+
+.btn-secondary:hover {
+  border-color: #9e9e9e;
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.avatar-camera:focus-visible,
+.avatar-remove:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* ---------- Màn hình nhỏ ---------- */
 
 @media (max-width: 768px) {
   .account-layout {

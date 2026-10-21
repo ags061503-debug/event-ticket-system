@@ -1,149 +1,212 @@
-document.addEventListener("DOMContentLoaded", function () {
-  const loginForm = document.getElementById("login-form");
-  const closeButton = document.querySelector(".close-btn");
-  const modalOverlay = document.querySelector(".modal-overlay");
-  const passwordInput = document.getElementById("password");
-  const togglePassword = document.querySelector(".toggle-password");
-  const identifierInput = document.getElementById("login-identifier");
-  const identifierError = document.getElementById("identifier-error");
+class LoginForm {
+  constructor() {
+    // 1. Lấy các phần tử HTML từ DOM theo ID và Class
+    this.loginForm = document.getElementById("login-form");
+    this.closeButton = document.querySelector(".close-btn");
+    this.modalOverlay = document.querySelector(".modal-overlay");
+    this.passwordInput = document.getElementById("password");
+    this.togglePassword = document.querySelector(".toggle-password");
+    this.identifierInput = document.getElementById("login-identifier");
+    this.identifierError = document.getElementById("identifier-error");
 
-  const submitButton = loginForm
-    ? loginForm.querySelector("button[type='submit']")
-    : null;
+    // Lấy nút submit bên trong form (nếu form tồn tại)
+    this.submitButton = this.loginForm
+      ? this.loginForm.querySelector("button[type='submit']")
+      : null;
 
-  function validateIdentifier() {
-    const value = identifierInput.value.trim();
+    // Biến lưu thông báo lỗi mặc định và cờ chặn gửi trùng
+    this.defaultErrorMessage = "Mật khẩu không đúng. Vui lòng thử lại.";
+    this.isSubmitting = false;
 
+    this.init(); // Chạy hàm lắng nghe sự kiện
+  }
+
+  init() {
+    // Khi gõ vào ô email/SĐT -> Gọi hàm kiểm tra dữ liệu real-time
+    if (this.identifierInput) {
+      this.identifierInput.addEventListener("input", () => {
+        this.validateIdentifier();
+      });
+    }
+
+    // Khi click icon mắt -> Bật/tắt ẩn hiện mật khẩu
+    if (this.togglePassword && this.passwordInput) {
+      this.togglePassword.addEventListener("click", () => {
+        this.togglePasswordVisibility();
+      });
+    }
+
+    // Khi click nút 'X' -> Đóng Modal
+    if (this.closeButton && this.modalOverlay) {
+      this.closeButton.addEventListener("click", () => {
+        this.closeModal();
+      });
+    }
+
+    // Khi bấm nút Đăng nhập -> Chặn reload trang và gọi handleSubmit
+    if (this.loginForm) {
+      this.loginForm.addEventListener("submit", (event) => {
+        this.handleSubmit(event);
+      });
+    }
+  }
+
+  validateIdentifier() {
+    if (!this.identifierInput || !this.identifierError) return false;
+
+    const value = this.identifierInput.value.trim();
+
+    // Lỗi: Ô trống
     if (value === "") {
-      identifierError.textContent = "Vui lòng nhập email hoặc số điện thoại.";
+      this.identifierError.textContent =
+        "Vui lòng nhập email hoặc số điện thoại.";
       return false;
     }
 
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const phonePattern = /^[0-9]{10}$/;
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Regex kiểm tra Email
+    const phonePattern = /^[0-9]{10}$/; // Regex kiểm tra SĐT (đúng 10 số)
 
+    // Nếu có ký tự '@' -> Bắt buộc đúng định dạng Email
     if (value.includes("@")) {
       if (!emailPattern.test(value)) {
-        identifierError.textContent = "Email không đúng định dạng.";
+        this.identifierError.textContent = "Email không đúng định dạng.";
         return false;
       }
+      // Nếu không có '@' -> Bắt buộc đúng 10 chữ số
     } else if (!phonePattern.test(value)) {
-      identifierError.textContent =
+      this.identifierError.textContent =
         "Vui lòng nhập email hợp lệ hoặc số điện thoại gồm 10 chữ số.";
       return false;
     }
 
-    identifierError.textContent = "";
+    // Hợp lệ -> Xóa chữ báo lỗi
+    this.identifierError.textContent = "";
     return true;
   }
 
-  // Chỉ xóa dữ liệu trong ô Mật khẩu và focus vào ô mật khẩu
-  function clearPasswordOnly() {
-    if (passwordInput) {
-      passwordInput.value = "";
-      passwordInput.focus();
+  togglePasswordVisibility() {
+    const isPassword = this.passwordInput.type === "password";
+
+    // Đổi type qua lại giữa "password" và "text"
+    this.passwordInput.type = isPassword ? "text" : "password";
+
+    // Đổi icon FontAwesome tương ứng (mắt mở / mắt gạch chéo)
+    this.togglePassword.classList.toggle("fa-eye", isPassword);
+    this.togglePassword.classList.toggle("fa-eye-slash", !isPassword);
+  }
+
+  closeModal() {
+    // Ẩn bảng modal bằng CSS display
+    this.modalOverlay.style.display = "none";
+  }
+
+  clearPassword() {
+    // Xóa nội dung ô password và con trỏ chuột nhảy vào lại ô này
+    if (this.passwordInput) {
+      this.passwordInput.value = "";
+      this.passwordInput.focus();
     }
   }
 
-  if (identifierInput) {
-    identifierInput.addEventListener("input", function () {
-      validateIdentifier();
-    });
+  setSubmitting(isSubmitting) {
+    this.isSubmitting = isSubmitting;
+    if (!this.submitButton) return;
+
+    if (isSubmitting) {
+      // Đang gửi: Khóa nút + đổi chữ thành "Đang xử lý..."
+      this.submitButton.dataset.originalText = this.submitButton.textContent;
+      this.submitButton.disabled = true;
+      this.submitButton.textContent = "Đang xử lý...";
+    } else {
+      // Xử lý xong: Mở khóa nút + trả lại chữ ban đầu
+      this.submitButton.disabled = false;
+      this.submitButton.textContent =
+        this.submitButton.dataset.originalText || "Đăng nhập";
+    }
   }
 
-  if (togglePassword && passwordInput) {
-    togglePassword.addEventListener("click", function () {
-      const isPassword = passwordInput.type === "password";
+  handleSubmit(event) {
+    event.preventDefault(); // Chặn hành vi submit mặc định của HTML (gây reload)
 
-      passwordInput.type = isPassword ? "text" : "password";
+    if (this.isSubmitting) return; // Nếu đang xử lý API thì không cho submit tiếp
 
-      togglePassword.classList.toggle("fa-eye", isPassword);
-      togglePassword.classList.toggle("fa-eye-slash", !isPassword);
-    });
+    // Kiểm tra Email/SĐT -> Lỗi thì con trỏ nhảy vào ô đó và dừng
+    if (!this.validateIdentifier()) {
+      this.identifierInput.focus();
+      return;
+    }
+
+    // Kiểm tra Password trống -> Báo lỗi và dừng
+    if (this.passwordInput && this.passwordInput.value === "") {
+      this.identifierError.textContent = "Vui lòng nhập mật khẩu.";
+      this.passwordInput.focus();
+      return;
+    }
+
+    // Dữ liệu hợp lệ -> Bắt đầu gửi AJAX
+    this.login();
   }
 
-  if (closeButton && modalOverlay) {
-    closeButton.addEventListener("click", function () {
-      modalOverlay.style.display = "none";
-    });
-  }
+  login() {
+    const xhr = new XMLHttpRequest();
+    const formData = new FormData(this.loginForm); // Gom dữ liệu trong form
+    let handled = false;
 
-  if (loginForm) {
-    loginForm.addEventListener("submit", function (event) {
-      event.preventDefault();
+    // Hàm dùng chung khi xảy ra sự cố/đăng nhập thất bại
+    const handleFailure = () => {
+      if (handled) return;
+      handled = true;
+      this.identifierError.textContent = this.defaultErrorMessage;
+      this.clearPassword(); // Xóa pass
+      this.setSubmitting(false); // Mở lại nút submit
+    };
 
-      // Kiểm tra ô tài khoản
-      if (!validateIdentifier()) {
-        identifierInput.focus();
+    this.setSubmitting(true); // Khóa nút submit
+
+    // Cấu hình request HTTP POST đến file PHP
+    xhr.open("POST", this.loginForm.action, true);
+    xhr.setRequestHeader("X-Requested-With", "XMLHttpRequest");
+
+    // Lắng nghe phản hồi từ Server
+    xhr.onreadystatechange = () => {
+      if (xhr.readyState !== XMLHttpRequest.DONE || handled) return;
+
+      // Nếu lỗi Server (HTTP Status khác 200)
+      if (xhr.status !== 200) {
+        handleFailure();
         return;
       }
 
-      // Kiểm tra ô mật khẩu
-      if (passwordInput && passwordInput.value.trim() === "") {
-        identifierError.textContent = "Vui lòng nhập mật khẩu.";
-        passwordInput.focus();
-        return;
-      }
+      try {
+        const response = JSON.parse(xhr.responseText);
 
-      const defaultErrorMessage = "Đăng nhập thất bại. Vui lòng thử lại.";
-
-      // Khóa nút gửi để tránh bấm nhiều lần
-      if (submitButton) {
-        submitButton.disabled = true;
-        submitButton.dataset.originalText = submitButton.textContent;
-        submitButton.textContent = "Đang xử lý...";
-      }
-
-      function resetSubmitButton() {
-        if (submitButton) {
-          submitButton.disabled = false;
-          submitButton.textContent =
-            submitButton.dataset.originalText || "Đăng nhập";
-        }
-      }
-
-      // Hàm tập trung xử lý khi đăng nhập không thành công
-      function handleLoginFailure() {
-        identifierError.textContent = defaultErrorMessage;
-        clearPasswordOnly(); // Chỉ xóa mật khẩu
-        resetSubmitButton();
-      }
-
-      // Dùng XMLHttpRequest thuần (không dùng fetch)
-      const xhr = new XMLHttpRequest();
-      const formData = new FormData(loginForm);
-
-      xhr.open("POST", "/event-ticket-system/php/auth/login.php", true);
-      xhr.setRequestHeader("X-Requested-With", "XMLHttpRequest");
-
-      xhr.onreadystatechange = function () {
-        // Kiểm tra khi yêu cầu đã hoàn tất
-        if (xhr.readyState !== 3 + 1) {
+        // Đăng nhập thành công -> Chuyển hướng trang
+        if (
+          response.success === true &&
+          typeof response.redirect === "string" &&
+          response.redirect !== ""
+        ) {
+          handled = true;
+          window.location.href = response.redirect;
           return;
         }
 
-        if (xhr.status === 200) {
-          try {
-            const response = JSON.parse(xhr.responseText);
+        handleFailure();
+      } catch (error) {
+        handleFailure(); // Lỗi ép kiểu JSON
+      }
+    };
 
-            if (response.success && response.redirect) {
-              window.location.href = response.redirect;
-            } else {
-              handleLoginFailure();
-            }
-          } catch (error) {
-            handleLoginFailure();
-          }
-        } else {
-          handleLoginFailure();
-        }
-      };
+    // Xử lý sự cố mạng / quá thời gian (Timeout 15 giây)
+    xhr.onerror = handleFailure;
+    xhr.ontimeout = handleFailure;
+    xhr.timeout = 15000;
 
-      xhr.onerror = function () {
-        handleLoginFailure();
-      };
-
-      xhr.send(formData);
-    });
+    xhr.send(formData); // Gửi dữ liệu đi
   }
+}
+
+// Chờ HTML tải xong hoàn toàn mới chạy Class LoginForm
+document.addEventListener("DOMContentLoaded", () => {
+  new LoginForm();
 });

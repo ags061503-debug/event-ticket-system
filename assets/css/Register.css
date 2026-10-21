@@ -162,3 +162,128 @@ body {
 .submit-btn:hover {
   background-color: #d0d0d0;
 }
+
+/* ===== Bổ sung cho form đăng ký (Register.php) ===== */
+
+/* Icon ẩn/hiện mật khẩu căn theo ô nhập, không bị lệch khi có dòng báo lỗi bên dưới */
+.password-group {
+  position: relative;
+}
+
+.password-group input {
+  padding-right: 40px;
+}
+
+/* Báo lỗi từng ô */
+.form-group input.invalid {
+  border-color: #dc3545;
+}
+
+.error-message {
+  display: block;
+  color: #dc3545;
+  font-size: 13px;
+  line-height: 1.4;
+  margin-top: 5px;
+}
+
+.error-message:empty {
+  display: none;
+}
+
+/* Thông báo chung của form (lỗi hệ thống / đăng ký thành công) */
+.form-message {
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+}
+
+.form-message:empty {
+  display: none;
+}
+
+.form-message.error {
+  background-color: #fdecea;
+  color: #b02a37;
+}
+
+.form-message.success {
+  background-color: #e8f6ee;
+  color: #1e7e45;
+}
+
+.submit-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Form có 5 ô nên cao hơn: cho phép cuộn trên màn hình thấp */
+.modal-overlay {
+  overflow-y: auto;
+}
+
+.modal-container {
+  margin: auto;
+}
+
+/* ===== Giới tính và ngày sinh ===== */
+
+.field-label {
+  display: block;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+.gender-group {
+  display: flex;
+  gap: 10px;
+}
+
+.gender-option {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 10px;
+  border: 1px solid #dcdfe6;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+
+.gender-option:hover {
+  border-color: #27ae60;
+}
+
+.gender-option:has(input:checked) {
+  border-color: #27ae60;
+  background-color: #e8f6ee;
+}
+
+.gender-option:has(input:focus-visible) {
+  outline: 2px solid #27ae60;
+  outline-offset: 2px;
+}
+
+/* Ghi đè style .form-group input (width 100%, viền, padding) cho ô radio */
+.form-group .gender-group input[type="radio"] {
+  width: auto;
+  padding: 0;
+  border: none;
+  margin: 0;
+  accent-color: #27ae60;
+  cursor: pointer;
+}
+
+/* Ô chọn ngày */
+.form-group input[type="date"] {
+  min-height: 44px;
+}
