@@ -21,12 +21,6 @@ body {
   min-height: 100vh;
 }
 
-.top-bar {
-  height: 4px;
-  background-color: #27ae60;
-  width: 100%;
-}
-
 .account-container {
   max-width: 1200px;
   margin: 0 auto;

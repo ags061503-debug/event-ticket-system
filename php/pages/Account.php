@@ -10,17 +10,9 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../includes/helpers.php'; // avatar_initial(), avatar_url()
 
 $e = fn($value): string => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
-
-// Chữ cái đầu tiên trong tên, dùng cho ảnh đại diện mặc định
-function avatar_initial(string $name): string
-{
-    if (preg_match('/\p{L}/u', $name, $m)) {
-        return mb_strtoupper($m[0], 'UTF-8');
-    }
-    return 'U';
-}
 
 try {
     $stmt = $pdo->prepare(
@@ -52,28 +44,14 @@ if (empty($_SESSION['csrf_token'])) {
 
 $fullname  = (string) $user['HoTen'];
 $initial   = avatar_initial($fullname);
-$avatarUrl = !empty($user['AnhDaiDien'])
-    ? $base_url . 'uploads/avatars/' . rawurlencode($user['AnhDaiDien'])
-    : '';
+$avatarUrl = avatar_url($base_url, $user['AnhDaiDien']);
 $gender    = (string) ($user['GioiTinh'] ?? '');
 $today     = (new DateTimeImmutable('today', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('Y-m-d');
+
+$page_title  = 'Thông tin tài khoản';
+$page_styles = ['assets/css/Account.css'];
+require_once __DIR__ . '/../includes/header.php';
 ?>
-<!doctype html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thông tin tài khoản</title>
-
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    >
-    <link rel="stylesheet" href="<?= $e($base_url) ?>assets/css/Account.css">
-</head>
-<body>
-    <header class="top-bar"></header>
-
     <div class="account-container">
         <div class="breadcrumb">
             <a href="<?= $e($base_url) ?>index.php">Trang chủ</a>
@@ -297,6 +275,6 @@ $today     = (new DateTimeImmutable('today', new DateTimeZone('Asia/Ho_Chi_Minh'
         </div>
     </div>
 
-    <script src="<?= $e($base_url) ?>assets/js/Account.js"></script>
-</body>
-</html>
+<?php
+$page_scripts = ['assets/js/Account.js'];
+require_once __DIR__ . '/../includes/footer.php';

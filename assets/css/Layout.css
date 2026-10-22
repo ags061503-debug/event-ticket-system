@@ -1,0 +1,373 @@
+/* =====================================================
+   Layout.css - Header + Footer dùng chung
+   Nạp bởi php/includes/header.php (trước CSS riêng của từng trang)
+   ===================================================== */
+
+:root {
+  --brand: #2dc275;
+  --brand-dark: #27ae60;
+  --page-bg: #26272b;
+  --footer-bg: #393e4e;
+  --container: 1200px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Khung trang: footer luôn nằm dưới cùng dù nội dung ngắn */
+.site-body {
+  background-color: var(--page-bg);
+  color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-main {
+  flex: 1 0 auto;
+}
+
+/* Khối nội dung đơn giản cho các trang chưa có CSS riêng */
+.site-container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 32px 24px 60px;
+}
+
+.site-container a {
+  color: var(--brand);
+}
+
+/* ================= HEADER ================= */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--brand);
+  height: 76px;
+}
+
+.site-header__inner {
+  max-width: var(--container);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Thanh tìm kiếm kéo dài hết phần bên trái (thay cho logo + chữ ticketbox) */
+.header-search {
+  width: 420px; /* Hoặc 450px tùy vào độ rộng thực tế bạn muốn kéo tới logo */
+  flex: 0 0 auto; /* Không cho tự dãn tràn ra hết màn hình */
+  min-width: 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  background-color: #ffffff;
+  border-radius: 999px;
+  color: #6b7280;
+}
+
+.header-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 15px;
+  color: #1f2937;
+}
+
+.header-search input::placeholder {
+  color: #9ca3af;
+}
+
+.header-search:focus-within {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.45);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* ---------- Dropdown dùng chung (ngôn ngữ, tài khoản) ---------- */
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown__toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dropdown__toggle:hover,
+.dropdown.is-open > .dropdown__toggle {
+  background-color: rgba(0, 0, 0, 0.12);
+}
+
+.dropdown__caret {
+  font-size: 12px;
+  transition: transform 0.15s ease;
+}
+
+.dropdown.is-open .dropdown__caret {
+  transform: rotate(180deg);
+}
+
+.dropdown__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 190px;
+  padding: 8px;
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.dropdown__menu--account {
+  width: 250px;
+  padding: 12px;
+}
+
+.dropdown__menu--narrow {
+  min-width: 200px;
+}
+
+.dropdown__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 8px;
+  color: #2a2d34;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.dropdown__item i {
+  width: 22px;
+  text-align: center;
+  font-size: 18px;
+}
+
+a.dropdown__item:hover {
+  background-color: #f2f4f7;
+}
+
+.dropdown__item--danger,
+.dropdown__item--danger i {
+  color: #f0384f;
+}
+
+.dropdown__item.is-active i {
+  color: var(--brand-dark);
+}
+
+.dropdown__item.is-disabled {
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.dropdown__item.is-disabled i {
+  visibility: hidden;
+}
+
+.btn-create-event {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background-color: #000000;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn-create-event:hover {
+  background-color: #1f2937;
+}
+
+/* ---------- Cờ + ảnh đại diện ---------- */
+
+.flag-vn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #da251d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffff00;
+  font-size: 11px;
+}
+
+.header-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #0088cc;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.header-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Liên kết khi chưa đăng nhập ---------- */
+
+.header-link {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.header-link:hover {
+  background-color: rgba(0, 0, 0, 0.12);
+}
+
+.header-link--outline {
+  border: 1.5px solid #ffffff;
+}
+
+/* ================= FOOTER ================= */
+
+.site-footer {
+  flex-shrink: 0;
+  background-color: var(--footer-bg);
+  color: #b8bcc7;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.site-footer__inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 40px 24px 48px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.footer-title {
+  color: #e5e7eb;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.footer-title--spaced {
+  margin-top: 28px;
+}
+
+.footer-text {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.footer-text i {
+  margin-top: 5px;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.footer-text + .footer-hotline {
+  margin-top: 6px;
+}
+
+.footer-hotline {
+  display: inline-block;
+  color: var(--brand);
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li + li {
+  margin-top: 10px;
+}
+
+.site-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: #ffffff;
+}
+
+.site-footer a.footer-hotline {
+  color: var(--brand);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+  .site-footer__inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-header__inner {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .header-actions {
+    gap: 4px;
+  }
+
+  .dropdown__label {
+    display: none;
+  }
+}

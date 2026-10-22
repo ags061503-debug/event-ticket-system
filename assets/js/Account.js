@@ -11,17 +11,18 @@ class AccountPage {
       gender: Array.from(this.form.querySelectorAll('[name="gender"]')),
     };
 
-    // Ảnh đại diện: ảnh lớn (nội dung chính) và ảnh nhỏ (sidebar)
+    // Ảnh đại diện: ảnh lớn (nội dung chính), ảnh nhỏ (sidebar) và ảnh trên header.
+    // Phần tử nào không có trên trang thì bỏ qua.
     this.avatars = [
-      {
-        img: document.getElementById("user-avatar-lg-img"),
-        initial: document.getElementById("user-avatar-lg-initial"),
-      },
-      {
-        img: document.getElementById("user-avatar-sm-img"),
-        initial: document.getElementById("user-avatar-sm-initial"),
-      },
-    ];
+      ["user-avatar-lg-img", "user-avatar-lg-initial"],
+      ["user-avatar-sm-img", "user-avatar-sm-initial"],
+      ["header-avatar-img", "header-avatar-initial"],
+    ]
+      .map(([imgId, initialId]) => ({
+        img: document.getElementById(imgId),
+        initial: document.getElementById(initialId),
+      }))
+      .filter(({ img, initial }) => img && initial);
     this.avatarInput = document.getElementById("avatar-input");
     this.avatarCamera = document.getElementById("avatar-camera");
     this.avatarRemoveBtn = document.getElementById("avatar-remove");

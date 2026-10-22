@@ -237,6 +237,7 @@ try {
     }
 
     $_SESSION['user_name'] = $fullname;
+    $_SESSION['user_avatar'] = $avatarValue; // header đọc ảnh từ session
 
     respond(200, true, 'Đã cập nhật thông tin tài khoản.', [
         'user' => [

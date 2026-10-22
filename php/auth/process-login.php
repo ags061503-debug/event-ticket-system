@@ -1,4 +1,3 @@
-
 <?php
 header('Content-Type: application/json; charset=utf-8');
 session_start();
@@ -34,7 +33,7 @@ require_once __DIR__ . '/../config/database.php';
 
 try {
     $stmt = $pdo->prepare(
-        'SELECT ID, HoTen, Email, SoDienThoai, MatKhau, VaiTro
+        'SELECT ID, HoTen, Email, SoDienThoai, MatKhau, VaiTro, AnhDaiDien
          FROM NguoiDung
          WHERE Email = :email OR SoDienThoai = :phone
          LIMIT 1'
@@ -61,6 +60,7 @@ try {
     $_SESSION['user_name'] = $user['HoTen'];
     $_SESSION['user_email'] = $user['Email'];
     $_SESSION['user_role'] = $user['VaiTro'];
+    $_SESSION['user_avatar'] = $user['AnhDaiDien']; // hiển thị trên header
 
     respond(
         true,
