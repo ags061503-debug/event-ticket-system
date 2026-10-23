@@ -126,11 +126,11 @@ $searchQuery  = isset($_GET['q']) && is_string($_GET['q']) ? $_GET['q'] : '';
                             <a href="#" class="btn-create-event" role="menuitem">
                                 <i class="fa-solid fa-plus"></i> Tạo sự kiện
                             </a>
-                            <a href="#" class="dropdown__item" role="menuitem">
+                            <a href="<?= $h($base_url) ?>php/pages/MyOrders.php" class="dropdown__item" role="menuitem">
                                 <i class="fa-solid fa-ticket"></i>
                                 <span>Vé đã mua</span>
                             </a>
-                            <a href="#" class="dropdown__item" role="menuitem">
+                            <a href="<?= $h($base_url) ?>php/pages/MyEvents.php" class="dropdown__item" role="menuitem">
                                 <i class="fa-regular fa-calendar-check"></i>
                                 <span>Sự kiện của tôi</span>
                             </a>

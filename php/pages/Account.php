@@ -60,48 +60,10 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
 
         <div class="account-layout">
-            <aside class="sidebar">
-                <div class="user-dropdown">
-                    <div class="avatar-sm" id="user-avatar-sm-container">
-                        <img
-                            <?php if ($avatarUrl !== ''): ?>src="<?= $e($avatarUrl) ?>"<?php endif; ?>
-                            alt="Ảnh đại diện"
-                            id="user-avatar-sm-img"
-                            <?= $avatarUrl === '' ? 'hidden' : '' ?>
-                        >
-                        <span
-                            class="avatar-initial"
-                            id="user-avatar-sm-initial"
-                            <?= $avatarUrl !== '' ? 'hidden' : '' ?>
-                        ><?= $e($initial) ?></span>
-                    </div>
-                    <div class="user-info-sm">
-                        <span class="label">Tài khoản của</span>
-                        <span class="username" id="user-name-dropdown"><?= $e($fullname) ?></span>
-                    </div>
-                </div>
-
-                <nav class="sidebar-menu">
-                    <a href="<?= $e($base_url) ?>php/pages/Account.php" class="menu-item active">
-                        <i class="fa-regular fa-user"></i>
-                        <span>Thông tin tài khoản</span>
-                        <i class="fa-solid fa-chevron-right arrow"></i>
-                    </a>
-                    <a href="#" class="menu-item">
-                        <i class="fa-solid fa-receipt"></i>
-                        <span>Đơn hàng của tôi</span>
-                        <i class="fa-solid fa-chevron-right arrow"></i>
-                    </a>
-                    <a href="#" class="menu-item">
-                        <i class="fa-regular fa-calendar-check"></i>
-                        <span>Sự kiện của tôi</span>
-                    </a>
-                    <a href="<?= $e($base_url) ?>php/auth/logout.php" class="menu-item">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                        <span>Đăng xuất</span>
-                    </a>
-                </nav>
-            </aside>
+            <?php
+            $sidebar_active = 'account';
+            require __DIR__ . '/../includes/account-sidebar.php';
+            ?>
 
             <main class="main-content">
                 <h2 class="page-title">Thông tin tài khoản</h2>
@@ -124,12 +86,12 @@ require_once __DIR__ . '/../includes/header.php';
                                     <?php if ($avatarUrl !== ''): ?>src="<?= $e($avatarUrl) ?>"<?php endif; ?>
                                     alt="Ảnh đại diện"
                                     id="user-avatar-lg-img"
-                                    <?= $avatarUrl === '' ? 'hidden' : '' ?>
+                                    <?= $avatarUrl === '' ? 'hidden="hidden"' : '' ?>
                                 >
                                 <span
                                     class="avatar-initial"
                                     id="user-avatar-lg-initial"
-                                    <?= $avatarUrl !== '' ? 'hidden' : '' ?>
+                                    <?= $avatarUrl !== '' ? 'hidden="hidden"' : '' ?>
                                 ><?= $e($initial) ?></span>
                             </div>
 
@@ -138,7 +100,7 @@ require_once __DIR__ . '/../includes/header.php';
                                 class="avatar-camera"
                                 id="avatar-camera"
                                 aria-label="Đổi ảnh đại diện"
-                                hidden
+                                hidden="hidden"
                             >
                                 <i class="fa-solid fa-camera"></i>
                             </button>
@@ -148,7 +110,7 @@ require_once __DIR__ . '/../includes/header.php';
                                 id="avatar-input"
                                 name="avatar"
                                 accept="image/jpeg,image/png,image/webp"
-                                hidden
+                                hidden="hidden"
                             >
                         </div>
 
@@ -165,7 +127,7 @@ require_once __DIR__ . '/../includes/header.php';
                             </button>
                         </div>
 
-                        <button type="button" class="avatar-remove" id="avatar-remove" hidden>
+                        <button type="button" class="avatar-remove" id="avatar-remove" hidden="hidden">
                             Xóa ảnh
                         </button>
                         <span class="error-message avatar-error" data-error-for="avatar"></span>
@@ -265,7 +227,7 @@ require_once __DIR__ . '/../includes/header.php';
                             </button>
                         </div>
 
-                        <div class="actions" id="edit-actions" hidden>
+                        <div class="actions" id="edit-actions" hidden="hidden">
                             <button type="button" class="btn-secondary" id="btn-cancel">Hủy</button>
                             <button type="submit" class="btn-primary" id="btn-save">Lưu thay đổi</button>
                         </div>

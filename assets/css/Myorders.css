@@ -1,0 +1,281 @@
+/* =====================================================
+   MyOrders.css - Đơn hàng của tôi + Sự kiện của tôi
+   Nạp SAU Account.css (dùng lại breadcrumb, sidebar, page-title).
+   ===================================================== */
+
+/* ---------- Tab trạng thái (Tất cả / Thành công / Đang xử lý / Đã hủy) ---------- */
+
+.order-filters {
+  display: flex;
+  gap: 16px;
+  margin-top: -4px;
+}
+
+.order-filter {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 5px 12px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #33343a;
+  background-color: #5f616a;
+  border-radius: 999px;
+  transition: background-color 0.2s;
+}
+
+.order-filter:hover {
+  background-color: #70727c;
+}
+
+.order-filter.is-active {
+  color: #1d1e22;
+  background-color: var(--brand, #2dc275);
+}
+
+/* ---------- Tab thời gian (Sắp diễn ra / Đã kết thúc) ---------- */
+
+.order-subtabs {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 28px;
+}
+
+.order-subtab {
+  position: relative;
+  padding-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #8b8fa8;
+  transition: color 0.2s;
+}
+
+.order-subtab:hover {
+  color: #ffffff;
+}
+
+.order-subtab.is-active {
+  color: #ffffff;
+}
+
+.order-subtab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 28px;
+  height: 2px;
+  background-color: var(--brand, #2dc275);
+  transform: translateX(-50%);
+}
+
+/* ---------- Trạng thái rỗng ---------- */
+
+.orders-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 0 24px;
+  text-align: center;
+}
+
+.orders-empty__art {
+  width: 260px;
+  height: 260px;
+  max-width: 100%;
+}
+
+.orders-empty__art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.orders-empty__text {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #9aa5c9;
+}
+
+.btn-buy {
+  margin-top: 56px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #ffffff;
+  background-color: var(--brand, #2dc275);
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.btn-buy:hover {
+  background-color: var(--brand-dark, #27ae60);
+}
+
+.orders-error {
+  margin-top: 40px;
+  padding: 14px 16px;
+  font-size: 14px;
+  color: #ff8a85;
+  background-color: rgba(229, 57, 53, 0.12);
+  border-radius: 6px;
+  text-align: center;
+}
+
+/* ---------- Danh sách đơn hàng / sự kiện ---------- */
+
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 28px;
+  list-style: none;
+}
+
+/* Trang Sự kiện của tôi không có tab phía trên nên bỏ khoảng cách đầu */
+.order-list--flush {
+  margin-top: 0;
+}
+
+.order-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 20px;
+  background-color: #31323a;
+  border-radius: 8px;
+}
+
+.order-date {
+  display: flex;
+  flex: 0 0 64px;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0;
+  background-color: #26272b;
+  border-radius: 8px;
+}
+
+.order-date__day {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.order-date__month {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #9e9e9e;
+}
+
+.order-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.order-name {
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.order-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #b5b8c4;
+}
+
+.order-meta i {
+  width: 14px;
+  text-align: center;
+  color: #8b8fa8;
+}
+
+.order-code {
+  font-family: Consolas, "Courier New", monospace;
+  color: #ffffff;
+}
+
+/* ---------- Huy hiệu trạng thái ---------- */
+
+.order-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.order-badge {
+  flex-shrink: 0;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+
+.order-badge.is-success {
+  color: #2dc275;
+  background-color: rgba(45, 194, 117, 0.15);
+}
+
+.order-badge.is-checked {
+  color: #4db8ff;
+  background-color: rgba(0, 136, 204, 0.18);
+}
+
+.order-badge.is-pending {
+  color: #ffc107;
+  background-color: rgba(255, 193, 7, 0.15);
+}
+
+.order-badge.is-cancelled {
+  color: #ff6b66;
+  background-color: rgba(229, 57, 53, 0.15);
+}
+
+.order-badge.is-muted {
+  color: #b5b8c4;
+  background-color: rgba(181, 184, 196, 0.15);
+}
+
+/* ---------- Màn hình nhỏ ---------- */
+
+@media (max-width: 768px) {
+  .order-filters {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .order-filter {
+    flex: 1 1 calc(50% - 10px);
+  }
+
+  .order-card {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .order-info {
+    flex-basis: calc(100% - 84px);
+  }
+
+  .order-name {
+    white-space: normal;
+  }
+
+  .order-badges {
+    flex-direction: row;
+    align-items: center;
+  }
+}
