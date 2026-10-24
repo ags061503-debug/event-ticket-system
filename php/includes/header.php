@@ -24,6 +24,7 @@ $h           = fn($value): string => htmlspecialchars((string) $value, ENT_QUOTE
 
 // Thông tin người dùng lấy từ session (được lưu lúc đăng nhập / cập nhật tài khoản)
 $isLoggedIn   = isset($_SESSION['user_id']);
+$isAdmin      = $isLoggedIn && ($_SESSION['user_role'] ?? '') === 'admin';
 $headerName   = (string) ($_SESSION['user_name'] ?? '');
 $headerAvatar = avatar_url($base_url, $_SESSION['user_avatar'] ?? null);
 $headerInit   = avatar_initial($headerName);
@@ -142,6 +143,17 @@ $searchQuery  = isset($_GET['q']) && is_string($_GET['q']) ? $_GET['q'] : '';
                                 <i class="fa-regular fa-circle-user"></i>
                                 <span>Trang cá nhân</span>
                             </a>
+                            <?php if ($isAdmin): ?>
+                                <!-- Chỉ admin mới thấy. Trang Index_admin.php vẫn phải tự kiểm tra quyền ở phía server -->
+                                <a
+                                    href="<?= $h($base_url) ?>php/pages/Index_admin.php"
+                                    class="dropdown__item"
+                                    role="menuitem"
+                                >
+                                    <i class="fa-solid fa-user-shield"></i>
+                                    <span>Trang quản trị</span>
+                                </a>
+                            <?php endif; ?>
                             <a
                                 href="<?= $h($base_url) ?>php/auth/logout.php"
                                 class="dropdown__item dropdown__item--danger"

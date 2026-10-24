@@ -79,26 +79,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </p>
                 <?php elseif (empty($events)): ?>
                     <div class="orders-empty">
-                        <div class="orders-empty__art" aria-hidden="true">
-                            <svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
-                                <defs>
-                                    <clipPath id="events-empty-clip"><circle cx="130" cy="130" r="130"/></clipPath>
-                                </defs>
-                                <g clip-path="url(#events-empty-clip)">
-                                    <rect width="260" height="260" fill="#c4834f"/>
-                                    <circle cx="170" cy="82" r="44" fill="#cdab2d"/>
-                                    <rect y="78" width="260" height="76" fill="#bd4619"/>
-                                    <path d="M0 150 Q60 138 130 150 T260 146 V260 H0 Z" fill="#cdb094"/>
-                                    <path d="M0 215 L110 175 L150 260 L0 260 Z" fill="#26272b" opacity=".55"/>
-                                    <g transform="translate(92 112)">
-                                        <rect width="76" height="68" rx="8" fill="#cdab2d" stroke="#26272b" stroke-width="3"/>
-                                        <path d="M0 20 H76" stroke="#26272b" stroke-width="3"/>
-                                        <path d="M20 -8 V8 M56 -8 V8" stroke="#26272b" stroke-width="4" stroke-linecap="round"/>
-                                        <path d="M18 36 H58 M18 50 H44" stroke="#26272b" stroke-width="3" stroke-linecap="round"/>
-                                    </g>
-                                </g>
-                            </svg>
-                        </div>
+                        
                         <p class="orders-empty__text">Bạn chưa tạo sự kiện nào</p>
                         <!-- Chưa có trang tạo sự kiện: thay # bằng đường dẫn khi trang này hoàn thành -->
                         <a class="btn-buy" href="#">Tạo sự kiện</a>

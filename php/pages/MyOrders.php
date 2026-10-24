@@ -152,27 +152,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </p>
                 <?php elseif (empty($orders)): ?>
                     <div class="orders-empty">
-                        <div class="orders-empty__art" aria-hidden="true">
-                            <svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
-                                <defs>
-                                    <clipPath id="orders-empty-clip"><circle cx="130" cy="130" r="130"/></clipPath>
-                                </defs>
-                                <g clip-path="url(#orders-empty-clip)">
-                                    <rect width="260" height="260" fill="#c4834f"/>
-                                    <circle cx="170" cy="82" r="44" fill="#cdab2d"/>
-                                    <rect y="78" width="260" height="76" fill="#bd4619"/>
-                                    <path d="M0 150 Q60 138 130 150 T260 146 V260 H0 Z" fill="#cdb094"/>
-                                    <path d="M0 215 L110 175 L150 260 L0 260 Z" fill="#26272b" opacity=".55"/>
-                                    <g transform="translate(88 132) rotate(-8)">
-                                        <rect width="84" height="52" rx="6" fill="#cdab2d" stroke="#26272b" stroke-width="3"/>
-                                        <circle cx="0" cy="26" r="7" fill="#cdb094"/>
-                                        <circle cx="84" cy="26" r="7" fill="#cdb094"/>
-                                        <path d="M56 6 V46" stroke="#26272b" stroke-width="3" stroke-dasharray="4 4"/>
-                                        <path d="M14 20 H44 M14 32 H38" stroke="#26272b" stroke-width="3" stroke-linecap="round"/>
-                                    </g>
-                                </g>
-                            </svg>
-                        </div>
+                        
                         <p class="orders-empty__text">
                             <?= $status === 'all' ? 'Bạn chưa có vé nào' : 'Chưa có vé nào trong mục này' ?>
                         </p>

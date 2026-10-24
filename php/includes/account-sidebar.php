@@ -58,14 +58,11 @@ $sidebar_items = [
                 <i class="<?= $e($icon) ?>"></i>
                 <span><?= $e($label) ?></span>
                 <?php if ($hasArrow): ?>
-                    <i class="fa-solid fa-chevron-right arrow"></i>
                 <?php endif; ?>
             </a>
         <?php endforeach; ?>
 
         <a href="<?= $e($base_url) ?>php/auth/logout.php" class="menu-item">
-            <i class="fa-solid fa-right-from-bracket"></i>
-            <span>Đăng xuất</span>
         </a>
     </nav>
 </aside>

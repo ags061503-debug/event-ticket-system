@@ -74,11 +74,6 @@ if (isset($_SESSION['user_id'])) {
                     </button>
 
                     <div class="form-footer">
-                        <div class="forgot-password">
-                            <a href="<?= htmlspecialchars($base_url, ENT_QUOTES, 'UTF-8') ?>php/pages/forgot-password.php">
-                                Quên mật khẩu?
-                            </a>
-                        </div>
 
                         <div class="register-redirect">
                             <span>Chưa có tài khoản?</span>

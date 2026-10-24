@@ -123,8 +123,8 @@ body {
 .submit-btn {
   width: 100%;
   padding: 13px;
-  background-color: #e0e0e0;
-  color: #757575;
+  background-color: #27ae60;
+  color: #ffffff;
   border: none;
   border-radius: 6px;
   font-size: 16px;
@@ -135,28 +135,28 @@ body {
   transition: background-color 0.2s;
 }
 
-.submit-btn:hover {
-  background-color: #d6d6d6;
+/* Hiệu ứng khi rê chuột vào (Hover) */
+.submit-btn:hover:not(:disabled) {
+  background-color: #219150; /* Màu xanh đậm hơn một chút */
+}
+
+/* Hiệu ứng khi nhấn giữ (Active) */
+.submit-btn:active:not(:disabled) {
+  background-color: #1e7e45;
+}
+
+/* Trạng thái bị vô hiệu hóa / đã ấn (Disabled) -> Chuyển sang màu xám */
+.submit-btn:disabled,
+.submit-btn.is-disabled {
+  background-color: #e0e0e0; /* Màu nền xám */
+  color: #a0a0a0; /* Màu chữ xám mờ */
+  cursor: not-allowed; /* Đổi con trỏ chuột thành biểu tượng cấm */
+  opacity: 1; /* Giữ màu rõ ràng, không bị mờ đục */
 }
 
 /* Liên kết dưới nút bấm */
 .form-footer {
   text-align: center;
-}
-
-.forgot-password {
-  margin-bottom: 16px;
-}
-
-.forgot-password a {
-  color: #828282;
-  font-size: 15px;
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.forgot-password a:hover {
-  text-decoration: underline;
 }
 
 .register-redirect {
