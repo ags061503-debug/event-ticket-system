@@ -17,7 +17,7 @@ $e = fn($value): string => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8'
 try {
     $stmt = $pdo->prepare(
         'SELECT ID, HoTen, Email, SoDienThoai, GioiTinh, NgaySinh, AnhDaiDien
-         FROM NguoiDung
+         FROM nguoidung
          WHERE ID = :id'
     );
     $stmt->execute(['id' => (int) $_SESSION['user_id']]);
@@ -26,7 +26,7 @@ try {
     error_log('Account page error: ' . $ex->getMessage());
     http_response_code(500);
     header('Content-Type: text/plain; charset=utf-8');
-    exit('Không thể tải thông tin tài khoản. Hãy kiểm tra bảng NguoiDung đã có đủ các cột GioiTinh, NgaySinh và AnhDaiDien chưa.');
+    exit('Không thể tải thông tin tài khoản. Hãy kiểm tra bảng nguoidung đã có đủ các cột GioiTinh, NgaySinh và AnhDaiDien chưa.');
 }
 
 // Tài khoản đã bị xóa khỏi database thì hủy phiên đăng nhập

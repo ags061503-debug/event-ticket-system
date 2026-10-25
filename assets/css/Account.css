@@ -162,6 +162,18 @@ body {
   color: #27ae60;
 }
 
+/* Nút Đăng xuất: màu đỏ, có đường kẻ ngăn cách với các mục phía trên */
+.menu-item--logout {
+  margin-top: 4px;
+  padding-top: 20px;
+  border-top: 1px solid #3a3b40;
+  color: #ff6b6b;
+}
+
+.menu-item--logout:hover {
+  color: #ff8a8a;
+}
+
 /* ---------- Ảnh đại diện ---------- */
 
 .avatar-lg {

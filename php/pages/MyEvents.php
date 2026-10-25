@@ -19,17 +19,15 @@ $fullname  = (string) ($_SESSION['user_name'] ?? '');
 $initial   = avatar_initial($fullname);
 $avatarUrl = avatar_url($base_url, $_SESSION['user_avatar'] ?? null);
 
-// Nhãn + màu cho trạng thái duyệt và trạng thái sự kiện (theo ENUM trong bảng sukien)
+// Nhãn + màu cho trạng thái duyệt và trạng thái hoạt động (theo ENUM trong bảng sukien)
 $approvalBadges = [
     'pending'  => ['Chờ duyệt',    'is-pending'],
     'approved' => ['Đã duyệt',     'is-success'],
     'rejected' => ['Bị từ chối',   'is-cancelled'],
 ];
 $eventBadges = [
-    'open'      => ['Đang mở bán', 'is-success'],
-    'closed'    => ['Đã đóng',     'is-muted'],
-    'cancelled' => ['Đã hủy',      'is-cancelled'],
-    'completed' => ['Đã kết thúc', 'is-muted'],
+    'active'    => ['Đang hoạt động', 'is-success'],
+    'cancelled' => ['Đã hủy',         'is-cancelled'],
 ];
 
 $events    = [];
@@ -38,7 +36,7 @@ $loadError = false;
 try {
     // Sự kiện do chính người dùng tạo + số người đã đăng ký còn hiệu lực
     $stmt = $pdo->prepare(
-        "SELECT s.ID, s.TenSuKien, s.DiaDiem, s.ThoiGian, s.SoLuongToiDa,
+        "SELECT s.ID, s.TenSuKien, s.DiaDiem, s.ThoiGianBatDau, s.SoLuongToiDa,
                 s.TrangThaiDuyet, s.TrangThai,
                 (SELECT COUNT(*)
                    FROM dangkysukien d
@@ -46,7 +44,7 @@ try {
                     AND d.TrangThai IN ('confirmed', 'checked_in')) AS DaDangKy
          FROM sukien s
          WHERE s.ID_NguoiTao = :uid
-         ORDER BY s.ThoiGian DESC, s.ID DESC"
+         ORDER BY s.ThoiGianBatDau DESC, s.ID DESC"
     );
     $stmt->execute(['uid' => (int) $_SESSION['user_id']]);
     $events = $stmt->fetchAll();
@@ -88,7 +86,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <ul class="order-list order-list--flush">
                         <?php foreach ($events as $event): ?>
                             <?php
-                            $eventTime = new DateTimeImmutable((string) $event['ThoiGian']);
+                            $eventTime = new DateTimeImmutable((string) $event['ThoiGianBatDau']);
                             [$approvalLabel, $approvalClass] = $approvalBadges[$event['TrangThaiDuyet']] ?? [(string) $event['TrangThaiDuyet'], 'is-muted'];
                             [$stateLabel, $stateClass]       = $eventBadges[$event['TrangThai']] ?? [(string) $event['TrangThai'], 'is-muted'];
                             ?>

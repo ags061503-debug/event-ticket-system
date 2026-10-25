@@ -34,7 +34,7 @@ require_once __DIR__ . '/../config/database.php';
 try {
     $stmt = $pdo->prepare(
         'SELECT ID, HoTen, Email, SoDienThoai, MatKhau, VaiTro, AnhDaiDien
-         FROM NguoiDung
+         FROM nguoidung
          WHERE Email = :email OR SoDienThoai = :phone
          LIMIT 1'
     );

@@ -165,7 +165,7 @@ $newAvatarName = null;
 
 try {
     // [BƯỚC 2] Lấy ảnh hiện tại của tài khoản
-    $stmt = $pdo->prepare('SELECT AnhDaiDien FROM NguoiDung WHERE ID = :id');
+    $stmt = $pdo->prepare('SELECT AnhDaiDien FROM nguoidung WHERE ID = :id');
     $stmt->execute(['id' => $userId]);
     $current = $stmt->fetch();
 
@@ -182,7 +182,7 @@ try {
     // [BƯỚC 3] Số điện thoại không được trùng với tài khoản khác
     if ($phoneValue !== null) {
         $dup = $pdo->prepare(
-            'SELECT ID FROM NguoiDung WHERE SoDienThoai = :phone AND ID <> :id LIMIT 1'
+            'SELECT ID FROM nguoidung WHERE SoDienThoai = :phone AND ID <> :id LIMIT 1'
         );
         $dup->execute(['phone' => $phoneValue, 'id' => $userId]);
         if ($dup->fetch()) {
@@ -214,7 +214,7 @@ try {
 
     // [BƯỚC 5] Cập nhật database (NgayCapNhat tự cập nhật nhờ ON UPDATE CURRENT_TIMESTAMP)
     $update = $pdo->prepare(
-        'UPDATE NguoiDung
+        'UPDATE nguoidung
          SET HoTen = :hoten,
              SoDienThoai = :phone,
              GioiTinh = :gioitinh,

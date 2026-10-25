@@ -116,7 +116,7 @@ try {
     // (với EMULATE_PREPARES = false, không được dùng lặp lại cùng một tên tham số)
     $check = $pdo->prepare(
         'SELECT Email, SoDienThoai
-         FROM NguoiDung
+         FROM nguoidung
          WHERE Email = :email OR SoDienThoai = :phone'
     );
     $check->execute(['email' => $email, 'phone' => $phoneValue]);
@@ -137,7 +137,7 @@ try {
 
     // [BƯỚC 3] Lưu tài khoản. Vai trò luôn là 'user', không bao giờ lấy từ client.
     $insert = $pdo->prepare(
-        'INSERT INTO NguoiDung
+        'INSERT INTO nguoidung
             (HoTen, Email, SoDienThoai, GioiTinh, NgaySinh, MatKhau, VaiTro)
          VALUES
             (:hoten, :email, :phone, :gioitinh, :ngaysinh, :matkhau, :vaitro)'

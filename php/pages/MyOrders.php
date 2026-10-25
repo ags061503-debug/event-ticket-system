@@ -87,13 +87,13 @@ try {
     }
 
     // Lọc theo thời gian diễn ra sự kiện
-    $where[] = $time === 'upcoming' ? 's.ThoiGian >= :now' : 's.ThoiGian < :now';
+    $where[] = $time === 'upcoming' ? 's.ThoiGianBatDau >= :now' : 's.ThoiGianBatDau < :now';
 
-    $orderBy = $time === 'upcoming' ? 's.ThoiGian ASC' : 's.ThoiGian DESC';
+    $orderBy = $time === 'upcoming' ? 's.ThoiGianBatDau ASC' : 's.ThoiGianBatDau DESC';
 
     $stmt = $pdo->prepare(
         'SELECT d.ID, d.MaVe, d.TrangThai, d.NgayDangKy, d.NgayCheckIn,
-                s.ID AS SuKienID, s.TenSuKien, s.DiaDiem, s.ThoiGian
+                s.ID AS SuKienID, s.TenSuKien, s.DiaDiem, s.ThoiGianBatDau
          FROM dangkysukien d
          INNER JOIN sukien s ON s.ID = d.ID_SuKien
          WHERE ' . implode(' AND ', $where) . '
@@ -162,7 +162,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <ul class="order-list">
                         <?php foreach ($orders as $order): ?>
                             <?php
-                            $eventTime = new DateTimeImmutable((string) $order['ThoiGian']);
+                            $eventTime = new DateTimeImmutable((string) $order['ThoiGianBatDau']);
                             [$badgeLabel, $badgeClass] = $statusBadges[$order['TrangThai']] ?? [(string) $order['TrangThai'], 'is-muted'];
                             ?>
                             <li class="order-card">

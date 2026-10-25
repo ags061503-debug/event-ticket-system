@@ -20,11 +20,11 @@ $avatarUrl = $avatarUrl ?? '';
 $fullname  = $fullname ?? '';
 $initial   = $initial ?? '';
 
-// khóa => [nhãn, đường dẫn, icon, có mũi tên ">" hay không]
+// khóa => [nhãn, đường dẫn, icon]
 $sidebar_items = [
-    'account' => ['Thông tin tài khoản', 'php/pages/Account.php',  'fa-regular fa-user',           true],
-    'orders'  => ['Đơn hàng của tôi',    'php/pages/MyOrders.php', 'fa-solid fa-receipt',          true],
-    'events'  => ['Sự kiện của tôi',     'php/pages/MyEvents.php', 'fa-regular fa-calendar-check', false],
+    'account' => ['Thông tin tài khoản', 'php/pages/Account.php',  'fa-regular fa-user'],
+    'orders'  => ['Đơn hàng của tôi',    'php/pages/MyOrders.php', 'fa-solid fa-receipt'],
+    'events'  => ['Sự kiện của tôi',     'php/pages/MyEvents.php', 'fa-regular fa-calendar-check'],
 ];
 ?>
 <aside class="sidebar">
@@ -49,7 +49,7 @@ $sidebar_items = [
     </div>
 
     <nav class="sidebar-menu">
-        <?php foreach ($sidebar_items as $key => [$label, $path, $icon, $hasArrow]): ?>
+        <?php foreach ($sidebar_items as $key => [$label, $path, $icon]): ?>
             <a
                 href="<?= $e($base_url . $path) ?>"
                 class="menu-item<?= $sidebar_active === $key ? ' active' : '' ?>"
@@ -57,12 +57,13 @@ $sidebar_items = [
             >
                 <i class="<?= $e($icon) ?>"></i>
                 <span><?= $e($label) ?></span>
-                <?php if ($hasArrow): ?>
-                <?php endif; ?>
             </a>
         <?php endforeach; ?>
 
-        <a href="<?= $e($base_url) ?>php/auth/logout.php" class="menu-item">
+        <!-- Đăng xuất: tách riêng khỏi các trang, không có trạng thái "active" -->
+        <a href="<?= $e($base_url) ?>php/auth/logout.php" class="menu-item menu-item--logout">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span>Đăng xuất</span>
         </a>
     </nav>
 </aside>
