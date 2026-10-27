@@ -37,7 +37,7 @@ try {
     // Sự kiện do chính người dùng tạo + số người đã đăng ký còn hiệu lực
     $stmt = $pdo->prepare(
         "SELECT s.ID, s.TenSuKien, s.DiaDiem, s.ThoiGianBatDau, s.SoLuongToiDa,
-                s.TrangThaiDuyet, s.TrangThai,
+                s.TrangThaiDuyet, s.TrangThai, s.LyDoKhongDuyet,
                 (SELECT COUNT(*)
                    FROM dangkysukien d
                   WHERE d.ID_SuKien = s.ID
@@ -79,8 +79,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <div class="orders-empty">
                         
                         <p class="orders-empty__text">Bạn chưa tạo sự kiện nào</p>
-                        <!-- Chưa có trang tạo sự kiện: thay # bằng đường dẫn khi trang này hoàn thành -->
-                        <a class="btn-buy" href="#">Tạo sự kiện</a>
+                        <a class="btn-buy" href="<?= $e($base_url) ?>php/pages/Creat_events.php">Tạo sự kiện</a>
                     </div>
                 <?php else: ?>
                     <ul class="order-list order-list--flush">
@@ -110,6 +109,12 @@ require_once __DIR__ . '/../includes/header.php';
                                         <i class="fa-solid fa-users"></i>
                                         Đã đăng ký: <?= $e((int) $event['DaDangKy']) ?> / <?= $e((int) $event['SoLuongToiDa']) ?>
                                     </p>
+                                    <?php if ($event['TrangThaiDuyet'] === 'rejected' && !empty($event['LyDoKhongDuyet'])): ?>
+                                        <p class="order-meta">
+                                            <i class="fa-solid fa-circle-exclamation"></i>
+                                            Lý do từ chối: <?= $e($event['LyDoKhongDuyet']) ?>
+                                        </p>
+                                    <?php endif; ?>
                                 </div>
 
                                 <div class="order-badges">

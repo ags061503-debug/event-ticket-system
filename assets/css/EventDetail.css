@@ -1,0 +1,335 @@
+/* ===== Trang chi tiết sự kiện (chỉ áp dụng khi trang có .ed-page) ===== */
+ 
+body:has(.ed-page) {
+    background-color: #050807;
+    background-image:
+        radial-gradient(ellipse at 15% 0%, rgba(34, 139, 80, 0.45), transparent 55%),
+        radial-gradient(ellipse at 85% 25%, rgba(20, 90, 55, 0.35), transparent 55%);
+    background-attachment: fixed;
+}
+ 
+.ed-page {
+    color: #ffffff;
+    line-height: 1.5;
+    padding: 24px 0 48px;
+}
+ 
+.ed-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+ 
+.ed-page h1,
+.ed-page h2,
+.ed-page h3,
+.ed-page p {
+    margin: 0;
+}
+ 
+/* ===== Khối trên: thẻ thông tin (trái) + ảnh bìa (phải) ===== */
+.ed-hero {
+    --seam: 380px;     /* bề rộng thẻ thông tin = vị trí khuyết tròn */
+    --notch: 30px;     /* bán kính nửa vòng tròn khuyết (chỉnh số này để to/nhỏ) */
+    display: flex;
+    align-items: stretch;
+    background: #2b2d31;
+    border-radius: 18px;
+    overflow: hidden;
+    min-height: 300px;
+    /* Cắt thật hai nửa hình tròn ở mép trên và mép dưới, nền phía sau sẽ lộ ra */
+    -webkit-mask:
+        radial-gradient(circle var(--notch) at var(--seam) 0,
+            transparent calc(var(--notch) - 1px), #000 var(--notch)) top / 100% 51% no-repeat,
+        radial-gradient(circle var(--notch) at var(--seam) 100%,
+            transparent calc(var(--notch) - 1px), #000 var(--notch)) bottom / 100% 51% no-repeat;
+    mask:
+        radial-gradient(circle var(--notch) at var(--seam) 0,
+            transparent calc(var(--notch) - 1px), #000 var(--notch)) top / 100% 51% no-repeat,
+        radial-gradient(circle var(--notch) at var(--seam) 100%,
+            transparent calc(var(--notch) - 1px), #000 var(--notch)) bottom / 100% 51% no-repeat;
+}
+ 
+.ed-info {
+    flex: 0 0 var(--seam);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px 30px 24px;
+    position: relative;
+    background: linear-gradient(180deg, #3a3c42 0%, #2b2d32 100%);
+}
+ 
+/* Đường đục lỗ nét đứt giữa hai khuyết tròn */
+.ed-info::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--notch) + 6px);
+    bottom: calc(var(--notch) + 6px);
+    right: 0;
+    border-right: 2px dashed rgba(255, 255, 255, 0.28);
+}
+ 
+.ed-title {
+    margin-bottom: 6px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.1px;
+    word-break: break-word;
+}
+ 
+.ed-line {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+.ed-line i {
+    margin-top: 3px;
+    width: 14px;
+    text-align: center;
+    flex: none;
+}
+/* Thời gian và địa điểm cùng một màu xanh thương hiệu */
+.ed-line--time,
+.ed-line--place {
+    color: #2dc275;
+    font-weight: 600;
+}
+.ed-line--time { margin-bottom: 4px; }
+ 
+.ed-buy {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid #6b7280;
+}
+ 
+.ed-price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+.ed-price strong {
+    color: #2dc275;
+    font-size: 1.55rem;
+    letter-spacing: 0.2px;
+}
+.ed-price strong::after {
+    content: "\203A";            /* dấu › như Ticketbox */
+    margin-left: 10px;
+    font-weight: 400;
+    font-size: 1.3rem;
+    color: #2dc275;
+}
+ 
+.ed-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: 8px;
+    background: #2dc275;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(45, 194, 117, 0.25);
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+.ed-btn:hover {
+    background: #27ae60;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(45, 194, 117, 0.35);
+}
+.ed-btn.is-disabled {
+    background: #4b5563;
+    color: #d1d5db;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+.ed-btn--inline {
+    display: inline-block;
+    width: auto;
+    padding: 10px 22px;
+    margin-top: 16px;
+}
+ 
+.ed-cover {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    background: #111;
+}
+/* Bóng mờ sát đường đục lỗ để ảnh hòa vào thẻ */
+.ed-cover::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 48px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0));
+    pointer-events: none;
+    z-index: 1;
+}
+.ed-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.ed-cover__empty {
+    height: 100%;
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: #4b5563;
+}
+ 
+/* ===== Các khối nội dung ===== */
+.ed-card {
+    margin-top: 28px;
+    background: #2f3136;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    overflow: hidden;
+}
+.ed-card__head {
+    padding: 11px 20px;
+    background: #3a3d43;
+    border-left: 4px solid #2dc275;
+    color: #2dc275;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+.ed-card__body {
+    padding: 20px 24px;
+}
+ 
+.ed-intro {
+    position: relative;
+    max-height: 260px;         /* thu gọn khi nội dung dài; JS sẽ gỡ khi bấm "Xem thêm" */
+    overflow: hidden;
+}
+.ed-intro.is-open {
+    max-height: none;
+}
+.ed-intro.is-clamped:not(.is-open)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 70px;
+    background: linear-gradient(to bottom, rgba(47, 49, 54, 0), #2f3136);
+    pointer-events: none;
+}
+.ed-intro__title {
+    margin-bottom: 14px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+.ed-intro p {
+    color: #e5e7eb;
+    font-size: 0.95rem;
+    word-break: break-word;
+}
+.ed-contact { margin-top: 14px; }
+.ed-muted   { color: #9ca3af; }
+ 
+.ed-more {
+    display: block;
+    margin: 10px auto 0;
+    padding: 4px 12px;
+    background: none;
+    border: 0;
+    color: #e5e7eb;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+.ed-more:hover { color: #2dc275; }
+.ed-more i { transition: transform 0.2s; }
+.ed-more[aria-expanded="true"] i { transform: rotate(180deg); }
+ 
+/* ===== Danh sách vé ===== */
+.ed-tickets {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.ed-ticket {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background: #26272b;
+    border: 1px solid #3f4248;
+    border-radius: 10px;
+    transition: border-color 0.2s, transform 0.15s;
+}
+.ed-ticket:hover {
+    border-color: rgba(45, 194, 117, 0.55);
+    transform: translateY(-1px);
+}
+.ed-ticket__main h3 { font-size: 1rem; }
+.ed-ticket__main p  { margin-top: 4px; color: #9ca3af; font-size: 0.85rem; }
+ 
+.ed-ticket__side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex: none;
+}
+.ed-ticket__price {
+    color: #2dc275;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+.ed-tag {
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.ed-tag.is-on   { background: rgba(45, 194, 117, 0.15); color: #2dc275; }
+.ed-tag.is-soon { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+.ed-tag.is-off  { background: rgba(239, 68, 68, 0.15);  color: #f87171; }
+ 
+/* ===== Không tìm thấy ===== */
+.ed-empty {
+    padding-top: 60px;
+    text-align: center;
+}
+.ed-empty p { margin-top: 10px; color: #9ca3af; }
+ 
+/* ===== Điện thoại / máy tính bảng ===== */
+@media (max-width: 800px) {
+    .ed-hero {
+        flex-direction: column-reverse;
+        -webkit-mask: none;
+        mask: none;
+    }
+    .ed-info { flex-basis: auto; }
+    .ed-info::after,
+    .ed-cover::before { display: none; }
+    .ed-cover img { height: auto; max-height: 320px; }
+    .ed-ticket { flex-direction: column; align-items: flex-start; }
+    .ed-ticket__side { align-items: flex-start; }
+}
+ 

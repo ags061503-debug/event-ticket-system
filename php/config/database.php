@@ -1,14 +1,17 @@
 <?php
-$host = 'localhost';
-$dbname = 'event_ticket_system';
-$username = 'root';
-$password = '';
+// Dùng tên biến riêng ($db...) để file này KHÔNG ghi đè biến của trang gọi nó.
+// (Trước đây khai báo $password/$username/$host nên process-login.php và process-register.php
+//  bị mất mật khẩu người dùng vừa nhập sau khi require file này.)
+$dbHost = 'localhost';
+$dbName = 'event_ticket_system';
+$dbUser = 'root';
+$dbPass = '';
 
 try {
     $pdo = new PDO(
-        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
-        $username,
-        $password,
+        "mysql:host=$dbHost;dbname=$dbName;charset=utf8mb4",
+        $dbUser,
+        $dbPass,
         [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
@@ -20,3 +23,5 @@ try {
     http_response_code(500);
     exit('Khong the ket noi co so du lieu.');
 }
+
+unset($dbHost, $dbName, $dbUser, $dbPass);

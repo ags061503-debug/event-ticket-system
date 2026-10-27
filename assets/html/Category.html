@@ -1,0 +1,38 @@
+<div class="home-page category-page">
+<main class="home-main-container">
+
+    <!-- Đường dẫn + bộ lọc -->
+    <div class="cate-toolbar">
+        <div class="cate-breadcrumb">
+            <a href="/event-ticket-system/index.php">Trang chủ</a>
+            <span>&#8250;</span>
+            <strong id="cate-name">Âm nhạc</strong>
+        </div>
+
+        <div class="cate-filters">
+            <select id="date-filter" class="filter-select" aria-label="Lọc theo ngày">
+                <option value="all">Tất cả các ngày</option>
+                <option value="today">Hôm nay</option>
+                <option value="week">7 ngày tới</option>
+                <option value="month">30 ngày tới</option>
+            </select>
+
+            <div class="cate-chips" id="cate-chips">
+                <a class="chip" data-category="music" href="/event-ticket-system/category.php?cate=music">Âm nhạc</a>
+                <a class="chip" data-category="event" href="/event-ticket-system/category.php?cate=event">Sự kiện</a>
+                <a class="chip" data-category="sport" href="/event-ticket-system/category.php?cate=sport">Thể thao</a>
+                <a class="chip" data-category="workshop" href="/event-ticket-system/category.php?cate=workshop">Workshop</a>
+                <a class="chip" data-category="other" href="/event-ticket-system/category.php?cate=other">Khác</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Danh sách sự kiện -->
+    <section class="cate-section">
+        <div class="event-grid" id="cate-grid">
+            <!-- JS render dữ liệu vào đây -->
+        </div>
+    </section>
+
+</main>
+</div>

@@ -124,9 +124,11 @@ $searchQuery  = isset($_GET['q']) && is_string($_GET['q']) ? $_GET['q'] : '';
                         </button>
 
                         <div class="dropdown__menu dropdown__menu--account" role="menu" hidden>
-                            <a href="#" class="btn-create-event" role="menuitem">
+                            <?php if (!$isAdmin): // admin chỉ quản lý/duyệt, không tạo sự kiện ?>
+                            <a href="<?= $h($base_url) ?>php/pages/Creat_events.php" class="btn-create-event" role="menuitem">
                                 <i class="fa-solid fa-plus"></i> Tạo sự kiện
                             </a>
+                            <?php endif; ?>
                             <a href="<?= $h($base_url) ?>php/pages/MyOrders.php" class="dropdown__item" role="menuitem">
                                 <i class="fa-solid fa-ticket"></i>
                                 <span>Vé đã mua</span>
@@ -144,9 +146,9 @@ $searchQuery  = isset($_GET['q']) && is_string($_GET['q']) ? $_GET['q'] : '';
                                 <span>Trang cá nhân</span>
                             </a>
                             <?php if ($isAdmin): ?>
-                                <!-- Chỉ admin mới thấy. Trang Index_admin.php vẫn phải tự kiểm tra quyền ở phía server -->
+                                <!-- Chỉ admin mới thấy. Trang index_admin.php vẫn phải tự kiểm tra quyền ở phía server -->
                                 <a
-                                    href="<?= $h($base_url) ?>php/pages/Index_admin.php"
+                                    href="<?= $h($base_url) ?>php/pages/index_admin.php"
                                     class="dropdown__item"
                                     role="menuitem"
                                 >
