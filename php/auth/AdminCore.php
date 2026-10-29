@@ -294,10 +294,11 @@ final class ApiRouter
         'statistics' => StatisticsController::class,
     ];
 
-    // Các cặp resource/action mà user thường (không phải admin) được gọi
+    // Các cặp resource/action mà user thường (không phải admin) được gọi.
+    // detail/update: EventController kiểm tra thêm sự kiện phải do chính người đó tạo.
     private static function userMayCall(string $resource, string $action): bool
     {
-        return $resource === 'events' && $action === 'create';
+        return $resource === 'events' && in_array($action, ['create', 'detail', 'update'], true);
     }
     // Ngược lại, admin KHÔNG được tạo sự kiện (kiểm tra trong EventController::createEvent)
 
@@ -1331,7 +1332,8 @@ class EventController extends BaseController
     protected function showEvent(): void
     {
         $event = $this->events->detail(Request::getInt('id', 0, 0, PHP_INT_MAX));
-        if ($event === null) {
+        // Người dùng thường chỉ xem được sự kiện của mình (trả 404 để không lộ sự kiện của người khác)
+        if ($event === null || !$this->mayManage($event)) {
             throw new ApiException('Không tìm thấy sự kiện.', 404);
         }
         Response::success('OK', ['event' => $event]);
@@ -1432,6 +1434,9 @@ class EventController extends BaseController
     protected function updateEvent(): void
     {
         $event = $this->findOrFail(Request::postInt('id'));
+        if (!$this->mayManage($event)) {
+            throw new ApiException('Không tìm thấy sự kiện.', 404);
+        }
 
         $errors = [];
         $data = $this->validateBasics(
@@ -1510,6 +1515,13 @@ class EventController extends BaseController
 
         $this->events->delete((int) $event['ID']);
         Response::success('Đã xóa sự kiện.');
+    }
+
+    // Admin quản lý mọi sự kiện; người dùng thường chỉ quản lý sự kiện do mình tạo
+    private function mayManage(array $event): bool
+    {
+        return AdminGuard::isAdmin($this->admin)
+            || (int) $event['ID_NguoiTao'] === $this->adminId();
     }
 
     private function findOrFail(int $id): array

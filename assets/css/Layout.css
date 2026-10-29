@@ -66,9 +66,24 @@
   gap: 24px;
 }
 
-/* Thanh tìm kiếm kéo dài hết phần bên trái (thay cho logo + chữ ticketbox) */
+/* Logo chữ "ticket" nằm bên trái thanh tìm kiếm */
+.header-logo {
+  flex: 0 0 auto;
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.header-logo:hover {
+  opacity: 0.9;
+}
+
+/* Thanh tìm kiếm */
 .header-search {
-  width: 420px; /* Hoặc 450px tùy vào độ rộng thực tế bạn muốn kéo tới logo */
+  width: 420px;
   flex: 0 0 auto; /* Không cho tự dãn tràn ra hết màn hình */
   min-width: 0;
   height: 44px;
@@ -273,6 +288,24 @@ a.dropdown__item:hover {
   border: 1.5px solid #ffffff;
 }
 
+/* Đăng nhập | Đăng ký (khi chưa đăng nhập) */
+.header-auth {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.header-auth .header-link {
+  padding: 8px 6px;
+  font-size: 14px;
+}
+
+.header-auth__sep {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
 /* ================= FOOTER ================= */
 
 .site-footer {
@@ -369,5 +402,15 @@ a.dropdown__item:hover {
 
   .dropdown__label {
     display: none;
+  }
+
+  .header-logo {
+    font-size: 22px;
+  }
+
+  .header-search {
+    width: auto;
+    flex: 1 1 auto;
+    padding: 0 12px;
   }
 }

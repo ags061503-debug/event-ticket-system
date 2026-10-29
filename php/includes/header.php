@@ -50,7 +50,10 @@ $searchQuery  = isset($_GET['q']) && is_string($_GET['q']) ? $_GET['q'] : '';
     <header class="site-header">
         <div class="site-header__inner">
 
-            <!-- Thanh tìm kiếm: chiếm toàn bộ phần bên trái (chỗ logo cũ) -->
+            <!-- Logo: chỉ chữ "ticket", bấm vào về trang chủ -->
+            <a class="header-logo" href="<?= $h($base_url) ?>index.php" aria-label="Trang chủ">TICKET</a>
+
+            <!-- Thanh tìm kiếm -->
             <form
                 class="header-search"
                 action="<?= $h($base_url) ?>index.php"
@@ -167,9 +170,12 @@ $searchQuery  = isset($_GET['q']) && is_string($_GET['q']) ? $_GET['q'] : '';
                         </div>
                     </div>
                 <?php else: ?>
-                    <!-- Chưa đăng nhập -->
-                    <a class="header-link" href="<?= $h($base_url) ?>php/pages/Login.php">Đăng nhập</a>
-                    <a class="header-link header-link--outline" href="<?= $h($base_url) ?>php/pages/Register.php">Đăng ký</a>
+                    <!-- Chưa đăng nhập: Đăng nhập | Đăng ký (vẫn trỏ tới các trang cũ) -->
+                    <div class="header-auth">
+                        <a class="header-link" href="<?= $h($base_url) ?>php/pages/Login.php">Đăng nhập</a>
+                        <span class="header-auth__sep" aria-hidden="true">|</span>
+                        <a class="header-link" href="<?= $h($base_url) ?>php/pages/Register.php">Đăng ký</a>
+                    </div>
                 <?php endif; ?>
             </div>
         </div>

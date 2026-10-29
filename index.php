@@ -2,11 +2,7 @@
 session_start();
 $base_url = '/event-ticket-system/';
 
-// Có thể bỏ khối kiểm tra đăng nhập này để khách chưa đăng nhập vẫn xem được trang chủ
-if (!isset($_SESSION['user_id'])) {
-    header('Location: ' . $base_url . 'php/pages/Login.php');
-    exit();
-}
+// Khách chưa đăng nhập vẫn vào thẳng trang chủ; nút Đăng nhập / Đăng ký nằm ở header
 
 $page_title  = 'Trang chủ';
 $page_styles = ['assets/css/Home.css'];

@@ -3,44 +3,14 @@
    Nạp SAU Account.css (dùng lại breadcrumb, sidebar, page-title).
    ===================================================== */
 
-/* ---------- Tab trạng thái (Tất cả / Thành công / Đang xử lý / Đã hủy) ---------- */
-
-.order-filters {
-  display: flex;
-  gap: 16px;
-  margin-top: -4px;
-}
-
-.order-filter {
-  flex: 1 1 0;
-  min-width: 0;
-  padding: 5px 12px;
-  text-align: center;
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
-  color: #33343a;
-  background-color: #5f616a;
-  border-radius: 999px;
-  transition: background-color 0.2s;
-}
-
-.order-filter:hover {
-  background-color: #70727c;
-}
-
-.order-filter.is-active {
-  color: #1d1e22;
-  background-color: var(--brand, #2dc275);
-}
-
-/* ---------- Tab thời gian (Sắp diễn ra / Đã kết thúc) ---------- */
+/* ---------- Bộ lọc thời gian (Tất cả / Sắp diễn ra / Đã kết thúc) ---------- */
 
 .order-subtabs {
   display: flex;
   justify-content: center;
   gap: 28px;
-  margin-top: 28px;
+  margin-top: 0;
+  margin-bottom: 8px;
 }
 
 .order-subtab {
@@ -249,18 +219,51 @@
   background-color: rgba(181, 184, 196, 0.15);
 }
 
+/* ---------- Nút thao tác trong thẻ sự kiện + thông báo ---------- */
+
+.order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.order-action {
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #ffffff;
+  background-color: #4a4d58;
+  border-radius: 999px;
+  transition: background-color 0.2s;
+}
+
+.order-action:hover {
+  background-color: #5d606c;
+}
+
+.order-action--primary {
+  background-color: var(--brand, #2dc275);
+  color: #1d1e22;
+}
+
+.order-action--primary:hover {
+  background-color: var(--brand-dark, #27ae60);
+}
+
+.orders-flash {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #2dc275;
+  background-color: rgba(45, 194, 117, 0.12);
+  border-radius: 6px;
+}
+
 /* ---------- Màn hình nhỏ ---------- */
 
 @media (max-width: 768px) {
-  .order-filters {
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .order-filter {
-    flex: 1 1 calc(50% - 10px);
-  }
-
   .order-card {
     flex-wrap: wrap;
     gap: 14px;

@@ -19,24 +19,9 @@ $fullname  = (string) ($_SESSION['user_name'] ?? '');
 $initial   = avatar_initial($fullname);
 $avatarUrl = avatar_url($base_url, $_SESSION['user_avatar'] ?? null);
 
-/**
- * CÁC TAB LỌC THEO TRẠNG THÁI
- * 'db' là danh sách giá trị cột dangkysukien.TrangThai tương ứng:
- *   - null : không lọc (Tất cả)
- *   - []   : chưa có trạng thái nào trong database -> luôn rỗng
- *
- * Bảng dangkysukien hiện chỉ có: confirmed, cancelled, checked_in.
- * "Đang xử lý" chưa có trạng thái tương ứng nên tạm thời luôn rỗng.
- * Sau này nếu thêm 'pending' vào ENUM, chỉ cần đổi [] thành ['pending'].
- */
-$statusTabs = [
-    'all'        => ['label' => 'Tất cả',     'db' => null],
-    'success'    => ['label' => 'Thành công', 'db' => ['confirmed', 'checked_in']],
-    'processing' => ['label' => 'Đang xử lý', 'db' => []],
-    'cancelled'  => ['label' => 'Đã hủy',     'db' => ['cancelled']],
-];
-
+// Bộ lọc theo thời gian diễn ra sự kiện (mặc định: hiện tất cả sự kiện đã từng đăng ký)
 $timeTabs = [
+    'all'      => 'Tất cả',
     'upcoming' => 'Sắp diễn ra',
     'past'     => 'Đã kết thúc',
 ];
@@ -49,16 +34,12 @@ $statusBadges = [
 ];
 
 // Chỉ chấp nhận giá trị nằm trong danh sách cho phép
-$status = (string) ($_GET['status'] ?? 'all');
-if (!isset($statusTabs[$status])) {
-    $status = 'all';
-}
-$time = (string) ($_GET['time'] ?? 'upcoming');
+$time = (string) ($_GET['time'] ?? 'all');
 if (!isset($timeTabs[$time])) {
-    $time = 'upcoming';
+    $time = 'all';
 }
 
-$tabUrl = fn(string $s, string $t): string => '?status=' . $s . '&time=' . $t;
+$tabUrl = fn(string $t): string => '?time=' . $t;
 
 // Dùng giờ Việt Nam để so sánh với thời gian sự kiện
 $now = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('Y-m-d H:i:s');
@@ -68,27 +49,18 @@ $loadError = false;
 
 try {
     $where  = ['d.ID_NguoiDung = :uid'];
-    $params = ['uid' => (int) $_SESSION['user_id'], 'now' => $now];
+    $params = ['uid' => (int) $_SESSION['user_id']];
 
-    // Lọc theo trạng thái (giá trị lấy từ mảng cố định phía trên, không lấy từ người dùng)
-    $dbStatuses = $statusTabs[$status]['db'];
-    if ($dbStatuses !== null) {
-        if ($dbStatuses === []) {
-            $where[] = '1 = 0';
-        } else {
-            $placeholders = [];
-            foreach ($dbStatuses as $i => $value) {
-                $key            = 'st' . $i;
-                $placeholders[] = ':' . $key;
-                $params[$key]   = $value;
-            }
-            $where[] = 'd.TrangThai IN (' . implode(', ', $placeholders) . ')';
-        }
+    // Lọc theo thời gian diễn ra sự kiện ('all' thì không lọc)
+    if ($time === 'upcoming') {
+        $where[]       = 's.ThoiGianBatDau >= :now';
+        $params['now'] = $now;
+    } elseif ($time === 'past') {
+        $where[]       = 's.ThoiGianBatDau < :now';
+        $params['now'] = $now;
     }
 
-    // Lọc theo thời gian diễn ra sự kiện
-    $where[] = $time === 'upcoming' ? 's.ThoiGianBatDau >= :now' : 's.ThoiGianBatDau < :now';
-
+    // Sắp diễn ra: gần nhất lên đầu; còn lại: mới nhất lên đầu
     $orderBy = $time === 'upcoming' ? 's.ThoiGianBatDau ASC' : 's.ThoiGianBatDau DESC';
 
     $stmt = $pdo->prepare(
@@ -124,22 +96,11 @@ require_once __DIR__ . '/../includes/header.php';
             <main class="main-content">
                 <h2 class="page-title">Đơn hàng của tôi</h2>
 
-                <!-- Tab trạng thái: Tất cả / Thành công / Đang xử lý / Đã hủy -->
-                <nav class="order-filters" aria-label="Lọc theo trạng thái">
-                    <?php foreach ($statusTabs as $key => $tab): ?>
-                        <a
-                            href="<?= $e($tabUrl($key, $time)) ?>"
-                            class="order-filter<?= $status === $key ? ' is-active' : '' ?>"
-                            <?= $status === $key ? 'aria-current="true"' : '' ?>
-                        ><?= $e($tab['label']) ?></a>
-                    <?php endforeach; ?>
-                </nav>
-
-                <!-- Tab thời gian: Sắp diễn ra / Đã kết thúc -->
+                <!-- Bộ lọc: Tất cả / Sắp diễn ra / Đã kết thúc -->
                 <nav class="order-subtabs" aria-label="Lọc theo thời gian">
                     <?php foreach ($timeTabs as $key => $label): ?>
                         <a
-                            href="<?= $e($tabUrl($status, $key)) ?>"
+                            href="<?= $e($tabUrl($key)) ?>"
                             class="order-subtab<?= $time === $key ? ' is-active' : '' ?>"
                             <?= $time === $key ? 'aria-current="true"' : '' ?>
                         ><?= $e($label) ?></a>
@@ -154,7 +115,9 @@ require_once __DIR__ . '/../includes/header.php';
                     <div class="orders-empty">
                         
                         <p class="orders-empty__text">
-                            <?= $status === 'all' ? 'Bạn chưa có vé nào' : 'Chưa có vé nào trong mục này' ?>
+                            <?= $time === 'upcoming'
+                                ? 'Bạn chưa có sự kiện nào sắp diễn ra'
+                                : ($time === 'past' ? 'Bạn chưa có sự kiện nào đã kết thúc' : 'Bạn chưa đăng ký sự kiện nào') ?>
                         </p>
                         <a class="btn-buy" href="<?= $e($base_url) ?>index.php">Mua vé ngay</a>
                     </div>

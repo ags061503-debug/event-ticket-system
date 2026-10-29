@@ -36,7 +36,8 @@ class ApiClient {
   static fromMeta() {
     const box = document.querySelector("[data-api-endpoint]");
     const meta = (name) =>
-      document.querySelector(`meta[name="${name}"]`)?.getAttribute("content") || "";
+      document.querySelector(`meta[name="${name}"]`)?.getAttribute("content") ||
+      "";
     return new ApiClient(
       box?.dataset.apiEndpoint || meta("api-endpoint"),
       box?.dataset.csrfToken || meta("csrf-token"),
@@ -60,7 +61,8 @@ class ApiClient {
     return new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest();
       const query = new URLSearchParams({ resource, action });
-      const isForm = typeof FormData !== "undefined" && data instanceof FormData;
+      const isForm =
+        typeof FormData !== "undefined" && data instanceof FormData;
       const fields = new URLSearchParams();
 
       if (!isForm) {
@@ -100,7 +102,12 @@ class ApiClient {
           return;
         }
 
-        if (xhr.status >= 200 && xhr.status < 300 && response && response.success === true) {
+        if (
+          xhr.status >= 200 &&
+          xhr.status < 300 &&
+          response &&
+          response.success === true
+        ) {
           resolve(response);
           return;
         }
@@ -153,9 +160,17 @@ class AdminUI {
   };
 
   static escape(value) {
-    return String(value ?? "").replace(/[&<>"']/g, (c) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-    })[c]);
+    return String(value ?? "").replace(
+      /[&<>"']/g,
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
+    );
   }
 
   static badge(group, value) {
@@ -185,7 +200,17 @@ class AdminUI {
 
   // Loại sự kiện (cột DanhMuc)
   static categoryName(value) {
-    return { music: "Âm nhạc", event: "Sự kiện", sport: "Thể thao", workshop: "Workshop", other: "Khác" }[value] || value || "—";
+    return (
+      {
+        music: "Âm nhạc",
+        event: "Sự kiện",
+        sport: "Thể thao",
+        workshop: "Workshop",
+        other: "Khác",
+      }[value] ||
+      value ||
+      "—"
+    );
   }
 
   // Huy hiệu giai đoạn. Sự kiện chưa được duyệt chưa "bán" nên chỉ hiện dấu gạch (trừ khi đã hủy).
@@ -251,7 +276,9 @@ class Modal {
   open() {
     this.element.hidden = false;
     document.addEventListener("keydown", this.onKeydown);
-    const first = this.element.querySelector("input:not([type=hidden]):not([disabled]), select, textarea");
+    const first = this.element.querySelector(
+      "input:not([type=hidden]):not([disabled]), select, textarea",
+    );
     if (first) first.focus();
   }
 
@@ -315,7 +342,10 @@ class ListManager {
     this.body = document.getElementById("list-body");
     this.summary = document.getElementById("list-summary");
     this.searchInput = document.getElementById("search-input");
-    this.pagination = new Pagination(document.getElementById("pagination"), (page) => this.load(page));
+    this.pagination = new Pagination(
+      document.getElementById("pagination"),
+      (page) => this.load(page),
+    );
 
     this.page = 1;
     this.perPage = 10;
@@ -324,23 +354,35 @@ class ListManager {
   }
 
   init() {
-    this.searchInput.addEventListener("input", AdminUI.debounce(() => this.load(1), 300));
-    this.filterElements().forEach((el) => el.addEventListener("change", () => this.load(1)));
+    this.searchInput.addEventListener(
+      "input",
+      AdminUI.debounce(() => this.load(1), 300),
+    );
+    this.filterElements().forEach((el) =>
+      el.addEventListener("change", () => this.load(1)),
+    );
 
     // Ủy quyền sự kiện: một listener cho mọi nút trong bảng
     this.body.addEventListener("click", (event) => {
       const el = event.target.closest("[data-action]");
-      if (el && !el.disabled) this.handleAction(el.dataset.action, Number(el.dataset.id), el);
+      if (el && !el.disabled)
+        this.handleAction(el.dataset.action, Number(el.dataset.id), el);
     });
 
     this.load(1);
   }
 
   // ---- Các hàm lớp con ghi đè ----
-  filterElements() { return []; }
-  renderRow(item) { throw new Error("renderRow() chưa được cài đặt"); }
+  filterElements() {
+    return [];
+  }
+  renderRow(item) {
+    throw new Error("renderRow() chưa được cài đặt");
+  }
   handleAction(action, id, element) {}
-  filterParams() { return {}; }
+  filterParams() {
+    return {};
+  }
 
   load(page = this.page) {
     const current = ++this.requestId;
@@ -371,7 +413,9 @@ class ListManager {
         if (res.items.length === 0) {
           this.showMessage("Không có dữ liệu phù hợp.");
         } else {
-          this.body.innerHTML = res.items.map((item) => this.renderRow(item)).join("");
+          this.body.innerHTML = res.items
+            .map((item) => this.renderRow(item))
+            .join("");
         }
 
         const from = res.total === 0 ? 0 : (res.page - 1) * res.perPage + 1;
@@ -419,8 +463,12 @@ class FormModal {
   }
 
   clearErrors() {
-    this.form.querySelectorAll("[data-error]").forEach((el) => (el.textContent = ""));
-    this.form.querySelectorAll(".input.invalid").forEach((el) => el.classList.remove("invalid"));
+    this.form
+      .querySelectorAll("[data-error]")
+      .forEach((el) => (el.textContent = ""));
+    this.form
+      .querySelectorAll(".input.invalid")
+      .forEach((el) => el.classList.remove("invalid"));
   }
 
   showErrors(fieldErrors) {
@@ -456,7 +504,8 @@ class FormModal {
       })
       .catch((error) => {
         this.showErrors(error.fieldErrors || {});
-        if (!Object.keys(error.fieldErrors || {}).length) AdminUI.toast(error.message, "error");
+        if (!Object.keys(error.fieldErrors || {}).length)
+          AdminUI.toast(error.message, "error");
       })
       .finally(() => this.setSubmitting(false));
   }
@@ -468,7 +517,14 @@ class FormModal {
  * Dữ liệu: mảng { label, value }.
  */
 class Charts {
-  static COLORS = ["#e66f8a", "#30415c", "#6b8d7c", "#f2b85b", "#7c9bd1", "#b58fd6"];
+  static COLORS = [
+    "#e66f8a",
+    "#30415c",
+    "#6b8d7c",
+    "#f2b85b",
+    "#7c9bd1",
+    "#b58fd6",
+  ];
 
   // Làm tròn trục Y lên số "đẹp" (5, 10, 20, 50...)
   static niceMax(max) {
@@ -495,7 +551,11 @@ class Charts {
   }
 
   static yLabels(html, yMax) {
-    return html.replace(/data-yi="(\d)"><\/text>/g, (m, i) => `>${AdminUI.number(Math.round((yMax * (4 - Number(i))) / 4))}</text>`);
+    return html.replace(
+      /data-yi="(\d)"><\/text>/g,
+      (m, i) =>
+        `>${AdminUI.number(Math.round((yMax * (4 - Number(i))) / 4))}</text>`,
+    );
   }
 
   static labelEvery(count) {
@@ -508,12 +568,18 @@ class Charts {
 
   // Biểu đồ cột
   static bar(container, data, color = Charts.COLORS[0]) {
-    if (!data.length || data.every((d) => d.value === 0)) return Charts.empty(container);
+    if (!data.length || data.every((d) => d.value === 0))
+      return Charts.empty(container);
 
-    const W = 640, H = 260, pad = { left: 44, right: 12, bottom: 30 }, top = 12;
+    const W = 640,
+      H = 260,
+      pad = { left: 44, right: 12, bottom: 30 },
+      top = 12;
     const yMax = Charts.niceMax(Math.max(...data.map((d) => d.value)));
-    const plotW = W - pad.left - pad.right, plotH = H - pad.bottom - top;
-    const slot = plotW / data.length, barW = Math.min(36, slot * 0.6);
+    const plotW = W - pad.left - pad.right,
+      plotH = H - pad.bottom - top;
+    const slot = plotW / data.length,
+      barW = Math.min(36, slot * 0.6);
     const every = Charts.labelEvery(data.length);
 
     let svg = Charts.grid(pad, W, H, top);
@@ -531,17 +597,27 @@ class Charts {
 
   // Biểu đồ đường (có tô vùng bên dưới)
   static line(container, data, color = Charts.COLORS[0]) {
-    if (!data.length || data.every((d) => d.value === 0)) return Charts.empty(container);
+    if (!data.length || data.every((d) => d.value === 0))
+      return Charts.empty(container);
 
-    const W = 640, H = 260, pad = { left: 44, right: 16, bottom: 30 }, top = 12;
+    const W = 640,
+      H = 260,
+      pad = { left: 44, right: 16, bottom: 30 },
+      top = 12;
     const yMax = Charts.niceMax(Math.max(...data.map((d) => d.value)));
-    const plotW = W - pad.left - pad.right, plotH = H - pad.bottom - top;
+    const plotW = W - pad.left - pad.right,
+      plotH = H - pad.bottom - top;
     const stepX = data.length > 1 ? plotW / (data.length - 1) : 0;
     const every = Charts.labelEvery(data.length);
-    const point = (d, i) => [pad.left + stepX * i, top + plotH - (d.value / yMax) * plotH];
+    const point = (d, i) => [
+      pad.left + stepX * i,
+      top + plotH - (d.value / yMax) * plotH,
+    ];
 
     const coords = data.map(point);
-    const path = coords.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+    const path = coords
+      .map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`)
+      .join(" ");
     const base = top + plotH;
 
     let svg = Charts.grid(pad, W, H, top);
@@ -563,7 +639,8 @@ class Charts {
     const total = items.reduce((sum, i) => sum + i.value, 0);
     if (total === 0) return Charts.empty(container);
 
-    const R = 52, C = 2 * Math.PI * R;
+    const R = 52,
+      C = 2 * Math.PI * R;
     let offset = 0;
     let rings = "";
     items.forEach((item, i) => {
@@ -574,7 +651,10 @@ class Charts {
     });
 
     const legend = items
-      .map((item, i) => `<li><span class="dot" style="background:${Charts.COLORS[i % Charts.COLORS.length]}"></span>${AdminUI.escape(item.label)}<strong>${AdminUI.number(item.value)}</strong></li>`)
+      .map(
+        (item, i) =>
+          `<li><span class="dot" style="background:${Charts.COLORS[i % Charts.COLORS.length]}"></span>${AdminUI.escape(item.label)}<strong>${AdminUI.number(item.value)}</strong></li>`,
+      )
       .join("");
 
     container.innerHTML = `<div class="donut"><svg viewBox="0 0 140 140" role="img">${rings}<text x="70" y="66" text-anchor="middle" class="donut-total">${AdminUI.number(total)}</text><text x="70" y="84" text-anchor="middle" class="chart-text">tổng</text></svg><ul class="legend">${legend}</ul></div>`;
@@ -615,11 +695,13 @@ class DashboardPage {
       users: `${o.admins} quản trị viên`,
       events: `${o.upcomingEvents} sắp diễn ra`,
       registrations: `${o.checkedIn} đã check-in`,
-      pendingEvents: o.pendingEvents > 0 ? "Cần xử lý" : "Không có việc tồn đọng",
+      pendingEvents:
+        o.pendingEvents > 0 ? "Cần xử lý" : "Không có việc tồn đọng",
     };
 
     Object.keys(notes).forEach((key) => {
-      document.querySelector(`[data-stat="${key}"]`).textContent = AdminUI.number(o[key]);
+      document.querySelector(`[data-stat="${key}"]`).textContent =
+        AdminUI.number(o[key]);
       document.querySelector(`[data-note="${key}"]`).textContent = notes[key];
     });
 
@@ -639,7 +721,8 @@ class DashboardPage {
   renderPending(events) {
     const e = AdminUI.escape;
     if (!events.length) {
-      this.pendingList.innerHTML = '<p class="chart-empty">Không có sự kiện nào chờ duyệt.</p>';
+      this.pendingList.innerHTML =
+        '<p class="chart-empty">Không có sự kiện nào chờ duyệt.</p>';
       return;
     }
 
@@ -711,21 +794,29 @@ class EventManager extends ListManager {
   }
 
   filterParams() {
-    return { approval: this.approvalFilter.value, status: this.statusFilter.value };
+    return {
+      approval: this.approvalFilter.value,
+      status: this.statusFilter.value,
+    };
   }
 
   init() {
     super.init();
 
     // events_admin.php?open=12 (từ Dashboard) -> mở thẳng hộp thoại chi tiết của sự kiện đó
-    const openId = Number(new URLSearchParams(window.location.search).get("open"));
+    const openId = Number(
+      new URLSearchParams(window.location.search).get("open"),
+    );
     if (openId > 0) this.openDetail(openId);
   }
 
   renderRow(ev) {
     const e = AdminUI.escape;
     const full = Number(ev.DaDangKy) >= Number(ev.SoLuongToiDa);
-    const percent = Math.min(100, Math.round((ev.DaDangKy / ev.SoLuongToiDa) * 100));
+    const percent = Math.min(
+      100,
+      Math.round((ev.DaDangKy / ev.SoLuongToiDa) * 100),
+    );
     const cancelled = ev.TrangThai === "cancelled";
 
     const thumb = ev.AnhBiaUrl
@@ -742,13 +833,17 @@ class EventManager extends ListManager {
         : AdminUI.badge("approval", ev.TrangThaiDuyet);
 
     const buttons = [];
-    buttons.push(`<button type="button" class="btn btn-sm btn-light" data-action="edit" data-id="${ev.ID}">Sửa</button>`);
+    buttons.push(
+      `<button type="button" class="btn btn-sm btn-light" data-action="edit" data-id="${ev.ID}">Sửa</button>`,
+    );
     buttons.push(
       cancelled
         ? `<button type="button" class="btn btn-sm btn-light" data-action="reopen" data-id="${ev.ID}">Mở lại</button>`
         : `<button type="button" class="btn btn-sm btn-light" data-action="cancel" data-id="${ev.ID}">Hủy</button>`,
     );
-    buttons.push(`<button type="button" class="btn btn-sm btn-danger" data-action="delete" data-id="${ev.ID}">Xóa</button>`);
+    buttons.push(
+      `<button type="button" class="btn btn-sm btn-danger" data-action="delete" data-id="${ev.ID}">Xóa</button>`,
+    );
 
     return `
       <tr>
@@ -794,19 +889,34 @@ class EventManager extends ListManager {
       case "edit":
         this.api
           .get("events", "detail", { id })
-          .then((res) => this.editor.open(res.event, this.api, () => this.load(this.page)))
+          .then((res) =>
+            this.editor.open(res.event, this.api, () => this.load(this.page)),
+          )
           .catch((error) => AdminUI.toast(error.message, "error"));
         break;
       case "cancel":
-        if (window.confirm(`Hủy sự kiện "${ev.TenSuKien}"?\nVé đã bán không bị xóa; bạn có thể mở lại sau.`)) {
-          this.runAction("events", "status", { id, status: "cancelled" }, element);
+        if (
+          window.confirm(
+            `Hủy sự kiện "${ev.TenSuKien}"?\nVé đã bán không bị xóa; bạn có thể mở lại sau.`,
+          )
+        ) {
+          this.runAction(
+            "events",
+            "status",
+            { id, status: "cancelled" },
+            element,
+          );
         }
         break;
       case "reopen":
         this.runAction("events", "status", { id, status: "active" }, element);
         break;
       case "delete":
-        if (window.confirm(`Xóa sự kiện "${ev.TenSuKien}"?\nẢnh, giấy phép và loại vé của sự kiện cũng bị xóa. Không thể hoàn tác.`)) {
+        if (
+          window.confirm(
+            `Xóa sự kiện "${ev.TenSuKien}"?\nẢnh, giấy phép và loại vé của sự kiện cũng bị xóa. Không thể hoàn tác.`,
+          )
+        ) {
           this.runAction("events", "delete", { id }, element);
         }
         break;
@@ -821,7 +931,12 @@ class EventManager extends ListManager {
   }
 
   approve(id, button) {
-    return this.runAction("events", "review", { id, decision: "approved" }, button).then(() => this.detail.close());
+    return this.runAction(
+      "events",
+      "review",
+      { id, decision: "approved" },
+      button,
+    ).then(() => this.detail.close());
   }
 
   reject(ev) {
@@ -860,10 +975,14 @@ class EventDetailModal {
     this.title.textContent = `#${ev.ID} · ${ev.TenSuKien}`;
     this.body.innerHTML = this.render(ev);
 
-    const approve = ev.TrangThaiDuyet !== "approved"
-      ? '<button type="button" class="btn btn-success" data-detail="approve">Duyệt sự kiện</button>' : "";
-    const reject = ev.TrangThaiDuyet === "pending"
-      ? '<button type="button" class="btn btn-danger" data-detail="reject">Từ chối</button>' : "";
+    const approve =
+      ev.TrangThaiDuyet !== "approved"
+        ? '<button type="button" class="btn btn-success" data-detail="approve">Duyệt sự kiện</button>'
+        : "";
+    const reject =
+      ev.TrangThaiDuyet === "pending"
+        ? '<button type="button" class="btn btn-danger" data-detail="reject">Từ chối</button>'
+        : "";
     this.actions.innerHTML = `${reject}${approve}<button type="button" class="btn btn-light" data-close>Đóng</button>`;
 
     this.modal.open();
@@ -875,14 +994,18 @@ class EventDetailModal {
 
   render(ev) {
     const e = AdminUI.escape;
-    const row = (label, value) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
+    const row = (label, value) =>
+      `<div><dt>${label}</dt><dd>${value}</dd></div>`;
     const fmt = (v) => (v ? AdminUI.dateTime(v) : "—");
 
     const gallery = ev.Images.length
       ? `<div class="detail-gallery">${ev.Images.map(
-          (img) => `<a href="${e(img.Url)}" target="_blank" rel="noopener"><img src="${e(img.Url)}" alt="">${
-            Number(img.LaAnhBia) ? '<span class="detail-cover">Ảnh bìa</span>' : ""
-          }</a>`,
+          (img) =>
+            `<a href="${e(img.Url)}" target="_blank" rel="noopener"><img src="${e(img.Url)}" alt="">${
+              Number(img.LaAnhBia)
+                ? '<span class="detail-cover">Ảnh bìa</span>'
+                : ""
+            }</a>`,
         ).join("")}</div>`
       : '<p class="form-hint">Chưa có ảnh.</p>';
 
@@ -903,7 +1026,9 @@ class EventDetailModal {
     const desc = ev.MoTaChiTiet
       ? `<p class="detail-text">${e(ev.MoTaChiTiet)}</p>`
       : '<p class="form-hint">Không có mô tả.</p>';
-    const contact = ev.ThongTinLienHe ? `<p class="detail-text"><strong>Liên hệ:</strong> ${e(ev.ThongTinLienHe)}</p>` : "";
+    const contact = ev.ThongTinLienHe
+      ? `<p class="detail-text"><strong>Liên hệ:</strong> ${e(ev.ThongTinLienHe)}</p>`
+      : "";
 
     const tickets = ev.Tickets.length
       ? `<div class="table-wrapper"><table>
@@ -928,7 +1053,9 @@ class EventDetailModal {
 
     const licenses = ev.Licenses.length
       ? `<ul class="detail-files">${ev.Licenses.map(
-          (l) => `<li><a href="${e(l.Url)}" target="_blank" rel="noopener">${e(l.TenTaiLieu)}</a>
+          (
+            l,
+          ) => `<li><a href="${e(l.Url)}" target="_blank" rel="noopener">${e(l.TenTaiLieu)}</a>
             <span class="cell-sub">${AdminUI.fileSize(l.KichThuocTep)} · ${AdminUI.dateTime(l.NgayTaiLen)}</span></li>`,
         ).join("")}</ul>`
       : '<p class="form-hint">Người tạo chưa tải lên giấy phép.</p>';
@@ -939,7 +1066,9 @@ class EventDetailModal {
     }
     if (ev.History.length) {
       review += `<ul class="detail-history">${ev.History.map(
-        (h) => `<li>${AdminUI.badge("approval", h.TrangThaiDuyet)} bởi <strong>${e(h.NguoiDuyet)}</strong>
+        (
+          h,
+        ) => `<li>${AdminUI.badge("approval", h.TrangThaiDuyet)} bởi <strong>${e(h.NguoiDuyet)}</strong>
           · ${AdminUI.dateTime(h.NgayDuyet)}${h.LyDoKhongDuyet ? `<div class="cell-sub">${e(h.LyDoKhongDuyet)}</div>` : ""}</li>`,
       ).join("")}</ul>`;
     } else {
@@ -954,7 +1083,9 @@ class EventDetailModal {
       this.section("Loại vé", tickets),
       this.section("Tài khoản nhận tiền", bank),
       this.section("Giấy phép / tài liệu", licenses),
-      ev.TrangThaiDuyet === "rejected" ? "" : this.section("Lịch sử duyệt", review),
+      ev.TrangThaiDuyet === "rejected"
+        ? ""
+        : this.section("Lịch sử duyệt", review),
     ].join("");
   }
 }
@@ -1010,7 +1141,10 @@ class EventFormModal extends FormModal {
     this.clearErrors();
     this.form.reset();
 
-    const tickets = ev.Tickets.reduce((sum, t) => sum + Number(t.SoLuongPhatHanh), 0);
+    const tickets = ev.Tickets.reduce(
+      (sum, t) => sum + Number(t.SoLuongPhatHanh),
+      0,
+    );
     this.title.textContent = `Sửa sự kiện #${ev.ID}`;
     this.hint.textContent =
       `Hiện có ${AdminUI.number(ev.DaDangKy)} người đăng ký và ${AdminUI.number(tickets)} vé đã phát hành ` +
@@ -1075,9 +1209,24 @@ class EventCreatePage {
 
     // Ô nào nằm ở bước nào (để nhảy về đúng bước khi server báo lỗi)
     this.fieldStep = {
-      name: 1, category: 1, location: 1, start_time: 1, end_time: 1, images: 1, description: 1, contact: 1,
-      capacity: 2, sale_open: 2, sale_close: 2, tickets: 2,
-      bank: 3, bank_name: 3, bank_number: 3, bank_holder: 3, licenses: 3, approval: 3,
+      name: 1,
+      category: 1,
+      location: 1,
+      start_time: 1,
+      end_time: 1,
+      images: 1,
+      description: 1,
+      contact: 1,
+      capacity: 2,
+      sale_open: 2,
+      sale_close: 2,
+      tickets: 2,
+      bank: 3,
+      bank_name: 3,
+      bank_number: 3,
+      bank_holder: 3,
+      licenses: 3,
+      approval: 3,
     };
   }
 
@@ -1092,7 +1241,8 @@ class EventCreatePage {
       el.addEventListener("click", () => {
         const target = Number(el.dataset.step);
         // Chỉ cho nhảy tới bước sau khi các bước trước hợp lệ
-        if (target <= this.step || this.validateUpTo(target - 1)) this.go(target);
+        if (target <= this.step || this.validateUpTo(target - 1))
+          this.go(target);
       }),
     );
 
@@ -1104,7 +1254,9 @@ class EventCreatePage {
     });
 
     // Loại vé
-    document.getElementById("wz-add-ticket").addEventListener("click", () => this.addTicket());
+    document
+      .getElementById("wz-add-ticket")
+      .addEventListener("click", () => this.addTicket());
     this.ticketBox.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-ticket-remove]");
       if (btn) this.removeTicket(btn.closest("[data-ticket]"));
@@ -1112,18 +1264,24 @@ class EventCreatePage {
     this.addTicket();
 
     // Ảnh + giấy phép
-    this.bindDrop("wz-images", "wz-images-drop", (files) => this.addImages(files));
-    this.bindDrop("wz-licenses", "wz-licenses-drop", (files) => this.addLicenses(files));
+    this.bindDrop("wz-images", "wz-images-drop", (files) =>
+      this.addImages(files),
+    );
+    this.bindDrop("wz-licenses", "wz-licenses-drop", (files) =>
+      this.addLicenses(files),
+    );
     document.getElementById("wz-images-list").addEventListener("click", (e) => {
       const cover = e.target.closest("[data-cover]");
       const remove = e.target.closest("[data-remove]");
       if (cover) this.setCover(Number(cover.dataset.cover));
       if (remove) this.removeImage(Number(remove.dataset.remove));
     });
-    document.getElementById("wz-licenses-list").addEventListener("click", (e) => {
-      const remove = e.target.closest("[data-remove]");
-      if (remove) this.removeLicense(Number(remove.dataset.remove));
-    });
+    document
+      .getElementById("wz-licenses-list")
+      .addEventListener("click", (e) => {
+        const remove = e.target.closest("[data-remove]");
+        if (remove) this.removeLicense(Number(remove.dataset.remove));
+      });
 
     this.bankSelect.addEventListener("change", () => this.syncBank());
     this.syncBank();
@@ -1152,7 +1310,9 @@ class EventCreatePage {
 
   go(step) {
     this.step = Math.max(1, Math.min(this.total, step));
-    this.panels.forEach((p) => (p.hidden = Number(p.dataset.panel) !== this.step));
+    this.panels.forEach(
+      (p) => (p.hidden = Number(p.dataset.panel) !== this.step),
+    );
     this.steps.forEach((el) => {
       const n = Number(el.dataset.step);
       el.classList.toggle("active", n === this.step);
@@ -1160,7 +1320,8 @@ class EventCreatePage {
     });
 
     this.prevBtn.disabled = this.step === 1;
-    this.nextBtn.textContent = this.step === this.total ? this.finalLabel() : "Tiếp theo";
+    this.nextBtn.textContent =
+      this.step === this.total ? this.finalLabel() : "Tiếp theo";
     this.updatePreview();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -1234,8 +1395,12 @@ class EventCreatePage {
     return [...this.ticketBox.querySelectorAll("[data-ticket]")].map((row) => {
       const v = (key) => row.querySelector(`[data-t="${key}"]`).value.trim();
       return {
-        name: v("name"), description: v("description"), price: v("price"),
-        quantity: v("quantity"), sale_open: v("sale_open"), sale_close: v("sale_close"),
+        name: v("name"),
+        description: v("description"),
+        price: v("price"),
+        quantity: v("quantity"),
+        sale_open: v("sale_open"),
+        sale_close: v("sale_close"),
       };
     });
   }
@@ -1270,7 +1435,12 @@ class EventCreatePage {
   // trước khi tải lên, nên không bị chặn vì vượt 5 MB. Nếu trình duyệt không nén được thì giữ nguyên ảnh gốc.
   static async shrinkImage(file) {
     const limit = 1.5 * 1024 * 1024;
-    if (file.type === "image/gif" || file.size <= limit || !window.createImageBitmap) return file;
+    if (
+      file.type === "image/gif" ||
+      file.size <= limit ||
+      !window.createImageBitmap
+    )
+      return file;
 
     try {
       const bitmap = await createImageBitmap(file);
@@ -1282,9 +1452,13 @@ class EventCreatePage {
       ctx.fillStyle = "#fff"; // ảnh PNG trong suốt -> nền trắng khi đổi sang JPEG
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.85));
+      const blob = await new Promise((resolve) =>
+        canvas.toBlob(resolve, "image/jpeg", 0.85),
+      );
       if (!blob || blob.size >= file.size) return file;
-      return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" });
+      return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", {
+        type: "image/jpeg",
+      });
     } catch (error) {
       return file;
     }
@@ -1300,7 +1474,9 @@ class EventCreatePage {
         break;
       }
       if (!types.includes(file.type)) {
-        problems.push(`"${file.name}" không được hỗ trợ (chỉ nhận JPG, PNG, WEBP, GIF; ảnh HEIC/AVIF cần đổi sang JPG).`);
+        problems.push(
+          `"${file.name}" không được hỗ trợ (chỉ nhận JPG, PNG, WEBP, GIF; ảnh HEIC/AVIF cần đổi sang JPG).`,
+        );
         continue;
       }
       file = await EventCreatePage.shrinkImage(file);
@@ -1356,7 +1532,9 @@ class EventCreatePage {
 
     files.forEach((file) => {
       if (this.licenses.length >= EventCreatePage.MAX_LICENSES) {
-        problems.push(`Chỉ được tải tối đa ${EventCreatePage.MAX_LICENSES} tệp.`);
+        problems.push(
+          `Chỉ được tải tối đa ${EventCreatePage.MAX_LICENSES} tệp.`,
+        );
       } else if (!types.includes(file.type)) {
         problems.push(`"${file.name}" không phải PDF, JPG, PNG hoặc WEBP.`);
       } else if (file.size > EventCreatePage.MAX_LICENSE_BYTES) {
@@ -1417,36 +1595,52 @@ class EventCreatePage {
 
     if (step === 1) {
       const name = f["name"].value.trim();
-      if (name.length < 3 || name.length > 200) errors.name = "Tên sự kiện phải từ 3 đến 200 ký tự.";
+      if (name.length < 3 || name.length > 200)
+        errors.name = "Tên sự kiện phải từ 3 đến 200 ký tự.";
 
       if (!f["category"].value) errors.category = "Vui lòng chọn loại sự kiện.";
 
       const loc = f["location"].value.trim();
-      if (loc.length < 2 || loc.length > 255) errors.location = "Địa điểm phải từ 2 đến 255 ký tự.";
+      if (loc.length < 2 || loc.length > 255)
+        errors.location = "Địa điểm phải từ 2 đến 255 ký tự.";
 
       const start = f["start_time"].value;
       const end = f["end_time"].value;
       if (!start) errors.start_time = "Vui lòng chọn thời gian bắt đầu.";
-      else if (new Date(start) <= new Date()) errors.start_time = "Thời gian bắt đầu phải ở tương lai.";
+      else if (new Date(start) <= new Date())
+        errors.start_time = "Thời gian bắt đầu phải ở tương lai.";
 
       if (!end) errors.end_time = "Vui lòng chọn thời gian kết thúc.";
-      else if (start && new Date(end) <= new Date(start)) errors.end_time = "Thời gian kết thúc phải sau thời gian bắt đầu.";
+      else if (start && new Date(end) <= new Date(start))
+        errors.end_time = "Thời gian kết thúc phải sau thời gian bắt đầu.";
 
-      if (this.images.length === 0) errors.images = "Vui lòng tải lên ít nhất 1 ảnh sự kiện.";
+      if (this.images.length === 0)
+        errors.images = "Vui lòng tải lên ít nhất 1 ảnh sự kiện.";
     }
 
     if (step === 2) {
       const cap = Number(f["capacity"].value);
-      if (!f["capacity"].value || !Number.isInteger(cap) || cap < 1 || cap > 1000000) {
-        errors.capacity = "Số lượng tối đa phải là số nguyên từ 1 đến 1.000.000.";
+      if (
+        !f["capacity"].value ||
+        !Number.isInteger(cap) ||
+        cap < 1 ||
+        cap > 1000000
+      ) {
+        errors.capacity =
+          "Số lượng tối đa phải là số nguyên từ 1 đến 1.000.000.";
       }
 
       const end = f["end_time"].value ? new Date(f["end_time"].value) : null;
       const open = f["sale_open"].value ? new Date(f["sale_open"].value) : null;
-      const close = f["sale_close"].value ? new Date(f["sale_close"].value) : null;
-      if (open && close && close <= open) errors.sale_close = "Thời gian đóng bán phải sau thời gian mở bán.";
-      else if (end && close && close > end) errors.sale_close = "Không thể đóng bán sau khi sự kiện đã kết thúc.";
-      if (end && open && open >= end) errors.sale_open = "Thời gian mở bán phải trước khi sự kiện kết thúc.";
+      const close = f["sale_close"].value
+        ? new Date(f["sale_close"].value)
+        : null;
+      if (open && close && close <= open)
+        errors.sale_close = "Thời gian đóng bán phải sau thời gian mở bán.";
+      else if (end && close && close > end)
+        errors.sale_close = "Không thể đóng bán sau khi sự kiện đã kết thúc.";
+      if (end && open && open >= end)
+        errors.sale_open = "Thời gian mở bán phải trước khi sự kiện kết thúc.";
 
       const ticketError = this.validateTickets(cap);
       if (ticketError) errors.tickets = ticketError;
@@ -1454,17 +1648,21 @@ class EventCreatePage {
 
     if (step === 3) {
       if (this.bankSelect.value === "new") {
-        if (f["bank_name"].value.trim().length < 2) errors.bank_name = "Vui lòng nhập tên ngân hàng.";
+        if (f["bank_name"].value.trim().length < 2)
+          errors.bank_name = "Vui lòng nhập tên ngân hàng.";
         if (!/^[0-9]{6,20}$/.test(f["bank_number"].value.replace(/\s+/g, ""))) {
           errors.bank_number = "Số tài khoản phải gồm 6 đến 20 chữ số.";
         }
-        if (f["bank_holder"].value.trim().length < 2) errors.bank_holder = "Vui lòng nhập tên chủ tài khoản.";
+        if (f["bank_holder"].value.trim().length < 2)
+          errors.bank_holder = "Vui lòng nhập tên chủ tài khoản.";
       } else if (!this.bankSelect.value && this.hasPaidTicket()) {
-        errors.bank = "Sự kiện có vé thu phí nên cần tài khoản ngân hàng để nhận tiền bán vé.";
+        errors.bank =
+          "Sự kiện có vé thu phí nên cần tài khoản ngân hàng để nhận tiền bán vé.";
       }
 
       if (this.licenses.length === 0) {
-        errors.licenses = "Vui lòng tải lên giấy phép / tài liệu chứng minh để quản trị viên xét duyệt.";
+        errors.licenses =
+          "Vui lòng tải lên giấy phép / tài liệu chứng minh để quản trị viên xét duyệt.";
       }
     }
 
@@ -1482,15 +1680,22 @@ class EventCreatePage {
       const t = rows[i];
       const n = i + 1;
       if (t.name.length < 1) return `Loại vé #${n}: vui lòng nhập tên.`;
-      if (names.has(t.name.toLowerCase())) return `Loại vé #${n}: tên "${t.name}" bị trùng.`;
+      if (names.has(t.name.toLowerCase()))
+        return `Loại vé #${n}: tên "${t.name}" bị trùng.`;
       names.add(t.name.toLowerCase());
 
       const price = Number(t.price === "" ? NaN : t.price);
-      if (!Number.isFinite(price) || price < 0) return `Loại vé #${n}: nhập giá vé (0 nếu miễn phí).`;
+      if (!Number.isFinite(price) || price < 0)
+        return `Loại vé #${n}: nhập giá vé (0 nếu miễn phí).`;
       const qty = Number(t.quantity);
-      if (!Number.isInteger(qty) || qty < 1) return `Loại vé #${n}: số lượng phải là số nguyên từ 1 trở lên.`;
+      if (!Number.isInteger(qty) || qty < 1)
+        return `Loại vé #${n}: số lượng phải là số nguyên từ 1 trở lên.`;
 
-      if (t.sale_open && t.sale_close && new Date(t.sale_close) <= new Date(t.sale_open)) {
+      if (
+        t.sale_open &&
+        t.sale_close &&
+        new Date(t.sale_close) <= new Date(t.sale_open)
+      ) {
         return `Loại vé #${n}: thời gian đóng bán phải sau thời gian mở bán.`;
       }
       total += qty;
@@ -1509,10 +1714,12 @@ class EventCreatePage {
 
   clearErrors(step = null) {
     this.form.querySelectorAll("[data-error]").forEach((el) => {
-      if (step === null || this.fieldStep[el.dataset.error] === step) el.textContent = "";
+      if (step === null || this.fieldStep[el.dataset.error] === step)
+        el.textContent = "";
     });
     this.form.querySelectorAll(".input.invalid").forEach((el) => {
-      if (step === null || this.fieldStep[el.name] === step) el.classList.remove("invalid");
+      if (step === null || this.fieldStep[el.name] === step)
+        el.classList.remove("invalid");
     });
   }
 
@@ -1532,38 +1739,65 @@ class EventCreatePage {
     const start = f["start_time"].value;
     const end = f["end_time"].value;
     const cap = Number(f["capacity"].value);
-    const text = (id, value) => (document.getElementById(id).textContent = value);
+    const text = (id, value) =>
+      (document.getElementById(id).textContent = value);
 
     const tickets = this.ticketData();
-    const total = tickets.reduce((sum, t) => sum + (Number(t.quantity) || 0), 0);
+    const total = tickets.reduce(
+      (sum, t) => sum + (Number(t.quantity) || 0),
+      0,
+    );
 
     text("wz-desc-count", AdminUI.number(f["description"].value.length));
 
     const alloc = document.getElementById("wz-alloc");
-    alloc.textContent = cap > 0 ? `Đã phân bổ ${AdminUI.number(total)} / ${AdminUI.number(cap)} vé` : `Đã phân bổ ${AdminUI.number(total)} vé`;
+    alloc.textContent =
+      cap > 0
+        ? `Đã phân bổ ${AdminUI.number(total)} / ${AdminUI.number(cap)} vé`
+        : `Đã phân bổ ${AdminUI.number(total)} vé`;
     alloc.classList.toggle("is-over", cap > 0 && total > cap);
 
     // Trang xác nhận
-    const dt = (v) => (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(v) ? AdminUI.dateTime(v) : "");
+    const dt = (v) =>
+      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(v) ? AdminUI.dateTime(v) : "";
     text("rv-name", name || "—");
-    text("rv-category", f["category"].value ? AdminUI.categoryName(f["category"].value) : "—");
+    text(
+      "rv-category",
+      f["category"].value ? AdminUI.categoryName(f["category"].value) : "—",
+    );
     text("rv-location", loc || "—");
     text("rv-time", start && end ? `${dt(start)} → ${dt(end)}` : "—");
     const open = f["sale_open"].value;
     const close = f["sale_close"].value;
-    text("rv-sale", `${open ? dt(open) : "Ngay khi được duyệt"} → ${close ? dt(close) : "đến khi sự kiện kết thúc"}`);
+    text(
+      "rv-sale",
+      `${open ? dt(open) : "Ngay khi được duyệt"} → ${close ? dt(close) : "đến khi sự kiện kết thúc"}`,
+    );
     text("rv-capacity", cap > 0 ? AdminUI.number(cap) : "—");
     text(
       "rv-tickets",
       tickets
         .filter((t) => t.name)
-        .map((t) => `${t.name}: ${Number(t.price) > 0 ? AdminUI.money(t.price) : "Miễn phí"} × ${AdminUI.number(t.quantity || 0)}`)
+        .map(
+          (t) =>
+            `${t.name}: ${Number(t.price) > 0 ? AdminUI.money(t.price) : "Miễn phí"} × ${AdminUI.number(t.quantity || 0)}`,
+        )
         .join(" · ") || "—",
     );
     text("rv-images", this.images.length ? `${this.images.length} ảnh` : "—");
     text("rv-bank", this.bankLabel());
-    text("rv-licenses", this.licenses.length ? this.licenses.map((l) => l.name).join(", ") : "Chưa tải lên");
-    text("rv-approval", this.approval === "approved" ? "Duyệt & mở bán ngay" : "Đưa vào hàng chờ duyệt");
+    text(
+      "rv-licenses",
+      this.licenses.length
+        ? this.licenses.map((l) => l.name).join(", ")
+        : "Chưa tải lên",
+    );
+    text(
+      "rv-approval",
+      this.approval === "approved"
+        ? "Duyệt & mở bán ngay"
+        : "Đưa vào hàng chờ duyệt",
+    );
 
     // Đánh dấu lựa chọn đang chọn + nút nhanh sức chứa + nhãn nút cuối + dấu * của tài khoản
     this.form.querySelectorAll(".wz-option").forEach((el) => {
@@ -1593,7 +1827,9 @@ class EventCreatePage {
 
     const bankNew = {
       bank_name: len("bank_name") >= 2,
-      bank_number: /^[0-9]{6,20}$/.test(f["bank_number"].value.replace(/\s+/g, "")),
+      bank_number: /^[0-9]{6,20}$/.test(
+        f["bank_number"].value.replace(/\s+/g, ""),
+      ),
       bank_holder: len("bank_holder") >= 2,
     };
 
@@ -1605,10 +1841,18 @@ class EventCreatePage {
       end_time: Boolean(start && end) && end > start,
       description: len("description") > 0 && len("description") <= 5000,
       contact: len("contact") > 0 && len("contact") <= 500,
-      capacity: Boolean(f["capacity"].value) && Number.isInteger(cap) && cap >= 1 && cap <= 1000000,
+      capacity:
+        Boolean(f["capacity"].value) &&
+        Number.isInteger(cap) &&
+        cap >= 1 &&
+        cap <= 1000000,
       sale_open: Boolean(open) && (!end || open < end),
-      sale_close: Boolean(close) && (!open || close > open) && (!end || close <= end),
-      bank: bankMode === "new" ? Object.values(bankNew).every(Boolean) : bankMode !== "",
+      sale_close:
+        Boolean(close) && (!open || close > open) && (!end || close <= end),
+      bank:
+        bankMode === "new"
+          ? Object.values(bankNew).every(Boolean)
+          : bankMode !== "",
       ...bankNew,
     };
 
@@ -1638,15 +1882,22 @@ class EventCreatePage {
 
       paint(input("name"), tName !== "" && !dup);
       paint(input("price"), text("price") !== "" && Number(text("price")) >= 0);
-      paint(input("quantity"), text("quantity") !== "" && Number.isInteger(qty) && qty >= 1);
+      paint(
+        input("quantity"),
+        text("quantity") !== "" && Number.isInteger(qty) && qty >= 1,
+      );
       paint(input("description"), text("description") !== "");
       paint(input("sale_open"), Boolean(tOpen));
       paint(input("sale_close"), Boolean(tClose) && (!tOpen || tClose > tOpen));
     });
 
     // Vùng tải ảnh / giấy phép
-    document.getElementById("wz-images-drop")?.classList.toggle("valid", this.images.length > 0);
-    document.getElementById("wz-licenses-drop")?.classList.toggle("valid", this.licenses.length > 0);
+    document
+      .getElementById("wz-images-drop")
+      ?.classList.toggle("valid", this.images.length > 0);
+    document
+      .getElementById("wz-licenses-drop")
+      ?.classList.toggle("valid", this.licenses.length > 0);
   }
 
   bankLabel() {
@@ -1656,7 +1907,9 @@ class EventCreatePage {
       return `${f["bank_name"].value.trim() || "…"} · ${f["bank_number"].value.trim() || "…"} · ${f["bank_holder"].value.trim().toUpperCase() || "…"}`;
     }
     if (value === "") return "Không có (sự kiện miễn phí)";
-    return this.bankSelect.options[this.bankSelect.selectedIndex].textContent.replace(/\s+/g, " ").trim();
+    return this.bankSelect.options[this.bankSelect.selectedIndex].textContent
+      .replace(/\s+/g, " ")
+      .trim();
   }
 
   // ---------- Gửi lên server ----------
@@ -1664,9 +1917,18 @@ class EventCreatePage {
     const f = this.form.elements;
     const fd = new FormData();
 
-    ["name", "category", "location", "start_time", "end_time", "description", "contact", "capacity", "sale_open", "sale_close"].forEach(
-      (key) => fd.append(key, f[key].value.trim()),
-    );
+    [
+      "name",
+      "category",
+      "location",
+      "start_time",
+      "end_time",
+      "description",
+      "contact",
+      "capacity",
+      "sale_open",
+      "sale_close",
+    ].forEach((key) => fd.append(key, f[key].value.trim()));
     fd.append("tickets", JSON.stringify(this.ticketData()));
     fd.append("approval", this.approval);
     fd.append("bank_id", this.bankSelect.value);
@@ -1676,7 +1938,9 @@ class EventCreatePage {
       fd.append("bank_holder", f["bank_holder"].value.trim());
     }
 
-    this.images.forEach((img) => fd.append("images[]", img.file, img.file.name));
+    this.images.forEach((img) =>
+      fd.append("images[]", img.file, img.file.name),
+    );
     fd.append("cover", String(this.cover));
     this.licenses.forEach((file) => fd.append("licenses[]", file, file.name));
     return fd;
@@ -1687,7 +1951,8 @@ class EventCreatePage {
 
     if (!this.validateUpTo(3)) return;
     if (!this.agree.checked) {
-      this.agreeError.textContent = "Vui lòng tích xác nhận trước khi tạo sự kiện.";
+      this.agreeError.textContent =
+        "Vui lòng tích xác nhận trước khi tạo sự kiện.";
       return;
     }
     this.agreeError.textContent = "";
@@ -1715,7 +1980,9 @@ class EventCreatePage {
         this.showErrors(fieldErrors);
 
         // Nhảy về bước có lỗi sớm nhất
-        const steps = Object.keys(fieldErrors).map((k) => this.fieldStep[k]).filter(Boolean);
+        const steps = Object.keys(fieldErrors)
+          .map((k) => this.fieldStep[k])
+          .filter(Boolean);
         if (steps.length) this.go(Math.min(...steps));
         AdminUI.toast(error.message, "error");
       });
@@ -1774,9 +2041,20 @@ class StatisticsPage {
       document.querySelector(`[data-note="${key}"]`).textContent = notes[key];
     });
 
-    Charts.line(document.getElementById("chart-registrations"), data.registrationsByDay);
-    Charts.bar(document.getElementById("chart-events"), data.eventsByMonth, Charts.COLORS[1]);
-    Charts.bar(document.getElementById("chart-users"), data.usersByMonth, Charts.COLORS[2]);
+    Charts.line(
+      document.getElementById("chart-registrations"),
+      data.registrationsByDay,
+    );
+    Charts.bar(
+      document.getElementById("chart-events"),
+      data.eventsByMonth,
+      Charts.COLORS[1],
+    );
+    Charts.bar(
+      document.getElementById("chart-users"),
+      data.usersByMonth,
+      Charts.COLORS[2],
+    );
 
     this.donut("chart-event-status", data.eventsByStatus, "phase");
     this.donut("chart-event-approval", data.eventsByApproval, "approval");
@@ -1803,7 +2081,10 @@ class StatisticsPage {
 
     box.innerHTML = events
       .map((ev, index) => {
-        const percent = Math.min(100, Math.round((ev.DaDangKy / ev.SoLuongToiDa) * 100));
+        const percent = Math.min(
+          100,
+          Math.round((ev.DaDangKy / ev.SoLuongToiDa) * 100),
+        );
         return `
           <div class="rank-item">
             <span class="rank-no">${index + 1}</span>
@@ -1846,12 +2127,15 @@ class UserManager extends ListManager {
     const avatar = user.AvatarUrl
       ? `<img src="${e(user.AvatarUrl)}" alt="">`
       : e(user.Initial);
-    const self = user.IsSelf ? ' <span class="badge badge-muted">Bạn</span>' : "";
+    const self = user.IsSelf
+      ? ' <span class="badge badge-muted">Bạn</span>'
+      : "";
 
     // Có sự kiện thì số là nút bấm để xem danh sách; chưa có thì chỉ hiện số 0
-    const created = Number(user.SoSuKienTao) > 0
-      ? `<button type="button" class="count-link" data-action="events" data-id="${user.ID}" title="Xem các sự kiện đã tạo">${AdminUI.number(user.SoSuKienTao)}</button>`
-      : "0";
+    const created =
+      Number(user.SoSuKienTao) > 0
+        ? `<button type="button" class="count-link" data-action="events" data-id="${user.ID}" title="Xem các sự kiện đã tạo">${AdminUI.number(user.SoSuKienTao)}</button>`
+        : "0";
 
     return `
       <tr>
@@ -1886,7 +2170,12 @@ class UserManager extends ListManager {
     }
 
     if (action === "delete") {
-      if (!window.confirm(`Xóa người dùng "${user.HoTen}"?\nThao tác này không thể hoàn tác.`)) return;
+      if (
+        !window.confirm(
+          `Xóa người dùng "${user.HoTen}"?\nThao tác này không thể hoàn tác.`,
+        )
+      )
+        return;
       this.runAction("users", "delete", { id }, element);
     }
   }
@@ -1928,15 +2217,96 @@ class UserManager extends ListManager {
   }
 }
 
+// ---------- MyEventsPage ----------
+/**
+ * Hộp thoại chi tiết dành cho NGƯỜI TỔ CHỨC (trang "Sự kiện của tôi"):
+ * dùng lại phần hiển thị của EventDetailModal nhưng thay nút Duyệt/Từ chối bằng nút "Chỉnh sửa".
+ */
+class OwnerEventDetailModal extends EventDetailModal {
+  constructor(onEdit) {
+    super({ onApprove: () => {}, onReject: () => {} });
+    this.onEdit = onEdit;
+
+    this.actions.addEventListener("click", (event) => {
+      if (event.target.closest("[data-owner-edit]") && this.current) {
+        this.onEdit(this.current);
+      }
+    });
+  }
+
+  open(ev) {
+    super.open(ev);
+
+    // Giấy phép chỉ quản trị viên mở được -> người tổ chức chỉ thấy tên tệp, không có liên kết
+    this.body.querySelectorAll(".detail-files a").forEach((a) => {
+      const name = document.createElement("strong");
+      name.textContent = a.textContent;
+      a.replaceWith(name);
+    });
+
+    const edit =
+      ev.TrangThai !== "cancelled"
+        ? '<button type="button" class="btn btn-primary" data-owner-edit>Chỉnh sửa</button>'
+        : "";
+    this.actions.innerHTML = `${edit}<button type="button" class="btn btn-light" data-close>Đóng</button>`;
+  }
+}
+
+/**
+ * Trang "Sự kiện của tôi": bấm vào một sự kiện -> xem chi tiết (API events/detail),
+ * bấm "Chỉnh sửa" -> form sửa (API events/update). Lưu xong tải lại trang để danh sách cập nhật.
+ */
+class MyEventsPage {
+  constructor(api) {
+    this.api = api;
+    this.loading = false;
+  }
+
+  init() {
+    this.form = new EventFormModal();
+    this.detail = new OwnerEventDetailModal((ev) => {
+      this.detail.close();
+      this.form.open(ev, this.api, () =>
+        setTimeout(() => window.location.reload(), 700),
+      );
+    });
+
+    document.querySelectorAll(".order-card--clickable").forEach((card) => {
+      const id = Number(card.dataset.eventId);
+      card.addEventListener("click", () => this.open(id));
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          this.open(id);
+        }
+      });
+    });
+  }
+
+  open(id) {
+    if (this.loading) return;
+    this.loading = true;
+
+    this.api
+      .get("events", "detail", { id })
+      .then((res) => this.detail.open(res.event))
+      .catch((error) => AdminUI.toast(error.message, "error"))
+      .finally(() => (this.loading = false));
+  }
+}
+
 // ---------- Khởi chạy ----------
 document.addEventListener("DOMContentLoaded", () => {
   // Trang admin: .admin-layout[data-page]. Trang tạo sự kiện (bố cục trang cá nhân): [data-admin-page]
-  const root = document.querySelector(".admin-layout") || document.querySelector("[data-admin-page]");
+  const root =
+    document.querySelector(".admin-layout") ||
+    document.querySelector("[data-admin-page]");
   const page = root?.dataset.page || root?.dataset.adminPage;
   const pages = {
     dashboard: DashboardPage,
     events: EventManager,
     "event-create": EventCreatePage,
+    "my-events": MyEventsPage,
     users: UserManager,
     statistics: StatisticsPage,
   };
