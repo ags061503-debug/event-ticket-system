@@ -252,7 +252,7 @@ class AccountPage {
     });
   }
 
-  // ---------- Kiểm tra dữ liệu (quy tắc khớp với process-account.php) ----------
+  // ---------- Kiểm tra dữ liệu (quy tắc khớp với Process-account.php) ----------
 
   getError(name) {
     switch (name) {

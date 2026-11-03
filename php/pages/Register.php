@@ -5,7 +5,7 @@ $base_url = '/event-ticket-system/';
 
 // Đã đăng nhập thì không cần đăng ký nữa
 if (isset($_SESSION['user_id'])) {
-    header('Location: ' . $base_url . 'index.php');
+    header('Location: ' . $base_url . 'php/pages/Home.php');
     exit();
 }
 
@@ -35,7 +35,7 @@ $e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
             <div class="modal-body">
                 <form
                     id="register-form"
-                    action="<?= $e($base_url) ?>php/auth/process-register.php"
+                    action="<?= $e($base_url) ?>php/auth/Process-register.php"
                     method="POST"
                     novalidate
                 >

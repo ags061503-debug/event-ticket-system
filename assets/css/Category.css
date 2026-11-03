@@ -109,3 +109,31 @@
 @media (max-width: 420px) {
     .category-page .event-grid { grid-template-columns: 1fr; }
 }
+/* ===== Nút "Xem thêm sự kiện sắp diễn ra" ===== */
+.category-page .cate-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 36px;
+}
+.category-page .cate-more__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 26px;
+    border: 0;
+    border-radius: 8px;
+    background: #2dc275;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(45, 194, 117, 0.25);
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+.category-page .cate-more__btn:hover {
+    background: #27ae60;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(45, 194, 117, 0.35);
+}
+.category-page .cate-more__btn:active { transform: translateY(0); }

@@ -9,8 +9,8 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-require_once __DIR__ . '/../config/database.php';
-require_once __DIR__ . '/../includes/helpers.php'; // avatar_initial(), avatar_url()
+require_once __DIR__ . '/../config/Database.php';
+require_once __DIR__ . '/../includes/Helpers.php'; // avatar_initial(), avatar_url()
 
 $e = fn($value): string => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 
@@ -50,11 +50,11 @@ $today     = (new DateTimeImmutable('today', new DateTimeZone('Asia/Ho_Chi_Minh'
 
 $page_title  = 'Thông tin tài khoản';
 $page_styles = ['assets/css/Account.css'];
-require_once __DIR__ . '/../includes/header.php';
+require_once __DIR__ . '/../includes/Header.php';
 ?>
     <div class="account-container">
         <div class="breadcrumb">
-            <a href="<?= $e($base_url) ?>index.php">Trang chủ</a>
+            <a href="<?= $e($base_url) ?>php/pages/Home.php">Trang chủ</a>
             <i class="fa-solid fa-chevron-right"></i>
             <span>Thông tin tài khoản</span>
         </div>
@@ -62,7 +62,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="account-layout">
             <?php
             $sidebar_active = 'account';
-            require __DIR__ . '/../includes/account-sidebar.php';
+            require __DIR__ . '/../includes/Account-sidebar.php';
             ?>
 
             <main class="main-content">
@@ -71,7 +71,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <form
                     id="account-form"
                     class="account-form"
-                    action="<?= $e($base_url) ?>php/auth/process-account.php"
+                    action="<?= $e($base_url) ?>php/auth/Process-account.php"
                     method="POST"
                     enctype="multipart/form-data"
                     novalidate
@@ -239,4 +239,4 @@ require_once __DIR__ . '/../includes/header.php';
 
 <?php
 $page_scripts = ['assets/js/Account.js'];
-require_once __DIR__ . '/../includes/footer.php';
+require_once __DIR__ . '/../includes/Footer.php';

@@ -4,7 +4,7 @@ session_start();
 $base_url = '/event-ticket-system/';
 
 if (isset($_SESSION['user_id'])) {
-    header('Location: ' . $base_url . 'index.php');
+    header('Location: ' . $base_url . 'php/pages/Home.php');
     exit();
 }
 ?>
@@ -38,7 +38,7 @@ if (isset($_SESSION['user_id'])) {
             <div class="modal-body">
                 <form
                     id="login-form"
-                    action="<?= htmlspecialchars($base_url, ENT_QUOTES, 'UTF-8') ?>php/auth/process-login.php"
+                    action="<?= htmlspecialchars($base_url, ENT_QUOTES, 'UTF-8') ?>php/auth/Process-login.php"
                     method="POST"
                 >
                     <div class="form-group">

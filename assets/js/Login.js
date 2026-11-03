@@ -95,10 +95,9 @@ class LoginForm {
     this.togglePassword.classList.toggle("fa-eye-slash", !isPassword);
   }
 
-  closeModal() {
-    // Ẩn bảng modal bằng CSS display
-    this.modalOverlay.style.display = "none";
-  }
+ closeModal() {
+  window.location.href = "/event-ticket-system/php/pages/Home.php";
+}
 
   clearPassword() {
     // Xóa nội dung ô password và con trỏ chuột nhảy vào lại ô này

@@ -1,33 +1,47 @@
 <?php
-header('Content-Type: application/json; charset=utf-8');
-require_once __DIR__ . '/../config/database.php'; // tạo biến $pdo
+/**
+ * TRANG CHỦ - trang đầu tiên khi vào website (index.php chuyển thẳng về đây).
+ * Khách chưa đăng nhập vẫn xem được.
+ */
+session_start();
+$base_url = '/event-ticket-system/';
 
-$cats = ['music', 'event', 'sport', 'workshop', 'other'];
-$cate = $_GET['cate'] ?? '';
+$page_title  = 'Trang chủ';
+$page_styles = ['assets/css/Home.css'];
+require_once __DIR__ . '/../includes/Header.php';
+?>
+<div class="home-page">
+<main class="home-main-container">
 
-try {
-    $sql = "SELECT s.ID, s.TenSuKien, s.DiaDiem, s.DanhMuc, s.TrangThai,
-                   s.ThoiGianBatDau AS ThoiGian,
-                   (SELECT h.DuongDanAnh FROM hinhanh_sukien h
-                     WHERE h.ID_SuKien = s.ID
-                     ORDER BY h.LaAnhBia DESC, h.ThuTu LIMIT 1) AS AnhBia,
-                   (SELECT MIN(l.GiaVe) FROM loaive l
-                     WHERE l.ID_SuKien = s.ID AND l.TrangThai = 'active') AS GiaVe
-            FROM sukien s
-            WHERE s.TrangThaiDuyet = 'approved' AND s.TrangThai = 'active'";
-    $params = [];
-    if (in_array($cate, $cats, true)) {          // trang Category gửi ?cate=...
-        $sql .= " AND s.DanhMuc = :cate";
-        $params['cate'] = $cate;
-    }
-    $sql .= " ORDER BY s.ID DESC";
+    <!-- 1. Danh mục: bấm vào sẽ chuyển sang trang Category.php của danh mục đó -->
+    <div class="category-pills" id="category-container">
+        <a class="pill-btn" href="<?= htmlspecialchars($base_url, ENT_QUOTES, 'UTF-8') ?>php/pages/Category.php?cate=music">Âm nhạc</a>
+        <a class="pill-btn" href="<?= htmlspecialchars($base_url, ENT_QUOTES, 'UTF-8') ?>php/pages/Category.php?cate=event">Sự kiện</a>
+        <a class="pill-btn" href="<?= htmlspecialchars($base_url, ENT_QUOTES, 'UTF-8') ?>php/pages/Category.php?cate=sport">Thể thao</a>
+        <a class="pill-btn" href="<?= htmlspecialchars($base_url, ENT_QUOTES, 'UTF-8') ?>php/pages/Category.php?cate=workshop">Workshop</a>
+        <a class="pill-btn" href="<?= htmlspecialchars($base_url, ENT_QUOTES, 'UTF-8') ?>php/pages/Category.php?cate=other">Khác</a>
+    </div>
 
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute($params);
+    <!-- 2. Hero Banner Slider -->
+    <section class="hero-slider-section">
+        <div class="hero-slider" id="hero-slider">
+            <button type="button" class="hero-arrow hero-prev" id="hero-prev" aria-label="Trước">&#8249;</button>
+            <div class="hero-viewport">
+                <div class="hero-track" id="hero-track">
+                    <!-- JS render dữ liệu vào đây -->
+                </div>
+            </div>
+            <button type="button" class="hero-arrow hero-next" id="hero-next" aria-label="Sau">&#8250;</button>
+        </div>
+        <div class="hero-dots" id="hero-dots"></div>
+    </section>
 
-    echo json_encode(['status' => 'success', 'events' => $stmt->fetchAll()], JSON_UNESCAPED_UNICODE);
-} catch (PDOException $e) {
-    error_log($e->getMessage());
-    http_response_code(500);
-    echo json_encode(['status' => 'error', 'message' => 'Không thể lấy dữ liệu sự kiện.', 'events' => []], JSON_UNESCAPED_UNICODE);
-}
+    <!-- 3. Các mục theo danh mục (JS tạo 5 mục: Âm nhạc, Sự kiện, Hài kịch, Workshop, Khác) -->
+    <div id="category-sections"></div>
+
+</main>
+</div>
+
+<?php
+$page_scripts = ['assets/js/Home.js'];
+require_once __DIR__ . '/../includes/Footer.php';

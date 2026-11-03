@@ -264,29 +264,6 @@ body:has(.home-page) {
     margin-bottom: 0;
 }
 
-.home-page .row-controls {
-    display: flex;
-    gap: 8px;
-}
-
-.home-page .row-arrow {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    background: transparent;
-    color: #ffffff;
-    font-size: 1.5rem;
-    line-height: 1;
-    padding: 0 0 3px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.home-page .row-arrow:hover {
-    background: #2dc275;
-    border-color: #2dc275;
-}
 
 .home-page .row-viewport {
     --per: 4;
@@ -379,4 +356,43 @@ body:has(.home-page) {
 .home-page .event-meta i {
     margin-right: 6px;
     color:#2fc27a; /* đổi sang màu bạn thích, hoặc xóa dòng này để giữ màu chữ */
+}
+
+/* ===== Mũi tên của các mục theo danh mục: đè lên hai bên mép ảnh, giống banner ===== */
+.home-page .row-wrap {
+    position: relative;
+    container-type: inline-size;   /* để tính chiều cao ảnh theo bề rộng */
+}
+
+.home-page .row-arrow {
+    position: absolute;
+    /* giữa chiều cao ảnh: (bề rộng thẻ x 9/16) / 2
+       bề rộng thẻ = (bề rộng khung + 24px) / số thẻ - 24px (vì khung được kéo rộng 12px mỗi bên) */
+    top: calc((((100cqw + 24px) / var(--per) - 24px) * 9 / 16) / 2);
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 32px;
+    height: 56px;
+    padding: 0;
+    border: none;
+    background: rgba(0, 0, 0, 0.55);
+    color: #ffffff;
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.home-page .row-arrow:hover {
+    background: rgba(45, 194, 117, 0.85);
+}
+
+.home-page .row-prev {
+    left: 0;
+    border-radius: 0 6px 6px 0;
+}
+
+.home-page .row-next {
+    right: 0;
+    border-radius: 6px 0 0 6px;
 }

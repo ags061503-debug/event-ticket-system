@@ -1,8 +1,8 @@
 class HomePageManager {
     constructor() {
-        this.apiUrl = "/event-ticket-system/php/pages/Home.php";
+        this.apiUrl = "/event-ticket-system/php/auth/Process-home.php";
         // Đường dẫn trang chi tiết sự kiện: đổi MỘT chỗ này khi chuyển file
-        this.detailUrl = "/event-ticket-system/event-detail.php";
+        this.detailUrl = "/event-ticket-system/php/pages/Event-detail.php";
 
         this.heroTrack = document.getElementById("hero-track");
         this.heroDots = document.getElementById("hero-dots");
@@ -80,7 +80,8 @@ class HomePageManager {
 
     // ===== Vẽ lại toàn bộ trang =====
     refresh() {
-        this.heroList = this.allEvents.slice(0, 6); // API đã sắp xếp mới nhất trước
+        // Banner chỉ lấy sự kiện chưa diễn ra (API đã sắp xếp mới nhất trước)
+        this.heroList = this.allEvents.filter(ev => this.isUpcoming(ev)).slice(0, 6);
         this.heroIndex = 0;
         this.renderHero();
         this.renderSections();
@@ -211,24 +212,28 @@ class HomePageManager {
     renderSections() {
         if (!this.sectionsContainer) return;
 
-        const now = Date.now();
         const per = this.rowPer;
 
         this.sectionsContainer.innerHTML = this.categories.map(cat => {
             // Chỉ lấy sự kiện chưa diễn ra, sắp theo ngày gần nhất
             const items = this.allEvents
                 .filter(ev => ev.DanhMuc === cat.key)
-                .filter(ev => this.toDate(ev.ThoiGian).getTime() >= now)
+                .filter(ev => this.isUpcoming(ev))
                 .sort((a, b) => this.toDate(a.ThoiGian) - this.toDate(b.ThoiGian));
 
             // Chỉ cần mũi tên khi nhiều thẻ hơn số ô hiển thị
             const canSlide = items.length > per;
 
+            // Mũi tên nằm đè lên hai bên mép ảnh (giống banner), chỉ hiện khi cần trượt
             const body = items.length
-                ? `<div class="row-viewport" style="--per:${per}">
-                        <div class="row-track">
-                            ${items.map(item => `<div class="row-item">${this.cardHtml(item)}</div>`).join("")}
+                ? `<div class="row-wrap" style="--per:${per}">
+                        <button type="button" class="row-arrow row-prev" data-dir="-1" aria-label="Trước"${canSlide ? "" : " hidden"}>&#8249;</button>
+                        <div class="row-viewport" style="--per:${per}">
+                            <div class="row-track">
+                                ${items.map(item => `<div class="row-item">${this.cardHtml(item)}</div>`).join("")}
+                            </div>
                         </div>
+                        <button type="button" class="row-arrow row-next" data-dir="1" aria-label="Sau"${canSlide ? "" : " hidden"}>&#8250;</button>
                    </div>`
                 : "<p class='no-data'>Chưa có sự kiện nào trong mục này.</p>";
 
@@ -236,15 +241,11 @@ class HomePageManager {
                 <section class="cat-section" id="section-${cat.key}">
                     <div class="cat-head">
                         <h2 class="cat-title">
-                            <a href="/event-ticket-system/category.php?cate=${cat.key}">
+                            <a href="/event-ticket-system/php/pages/Category.php?cate=${cat.key}">
                                 ${cat.name}
                                 <span class="cat-arrow">&#8250;</span>
                             </a>
                         </h2>
-                        <div class="row-controls"${canSlide ? "" : " hidden"}>
-                            <button type="button" class="row-arrow" data-dir="-1" aria-label="Trước">&#8249;</button>
-                            <button type="button" class="row-arrow" data-dir="1" aria-label="Sau">&#8250;</button>
-                        </div>
                     </div>
                     ${body}
                 </section>
@@ -358,6 +359,13 @@ class HomePageManager {
         : "/event-ticket-system/uploads/" + item.AnhBia;
     return `<img src="${this.escapeHtml(src)}" alt="${this.escapeHtml(item.TenSuKien)}">`;
 }
+
+    // Sự kiện chưa diễn ra: từ đầu ngày hôm nay trở đi (cùng quy tắc với trang danh mục)
+    isUpcoming(item) {
+        const startOfToday = new Date();
+        startOfToday.setHours(0, 0, 0, 0);
+        return this.toDate(item.ThoiGian).getTime() >= startOfToday.getTime();
+    }
 
     // "2026-11-01 19:00:00" -> Date (an toàn cho mọi trình duyệt)
     toDate(value) {

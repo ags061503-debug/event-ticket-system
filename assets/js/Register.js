@@ -69,18 +69,19 @@ class RegisterForm {
       icon.addEventListener("click", () => this.togglePasswordVisibility(icon));
     });
 
-    // Đóng modal
-    if (this.closeButton && this.modalOverlay) {
-      this.closeButton.addEventListener("click", () => {
-        this.modalOverlay.style.display = "none";
-      });
-    }
+    
+   // Đóng modal
+if (this.closeButton) {
+  this.closeButton.addEventListener("click", () => {
+    window.location.href = "/event-ticket-system/php/pages/Home.php";
+  });
+}
 
     // Gửi form
     this.form.addEventListener("submit", (event) => this.handleSubmit(event));
   }
 
-  // ---------- Kiểm tra dữ liệu (quy tắc khớp với process-register.php) ----------
+  // ---------- Kiểm tra dữ liệu (quy tắc khớp với Process-register.php) ----------
 
   getValue(name) {
     if (name === "gender") {
