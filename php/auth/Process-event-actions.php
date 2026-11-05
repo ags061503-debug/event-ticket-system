@@ -40,11 +40,12 @@ switch ($action) {
         if (!is_admin()) {
             redirect_to('php/pages/Home.php'); // người dùng thường không có quyền duyệt
         }
-        $pdo->prepare(
-            "UPDATE sukien
-             SET TrangThaiDuyet = 'approved', ID_NguoiDuyet = :admin, NgayDuyet = NOW(), LyDoKhongDuyet = NULL
-             WHERE ID = :id"
-        )->execute(['admin' => $adminId, 'id' => $eventId]);
+        $pdo->beginTransaction();
+        $pdo->prepare("UPDATE sukien SET TrangThaiDuyet = 'approved' WHERE ID = :id")
+            ->execute(['id' => $eventId]);
+        $pdo->prepare('UPDATE chitiet_sukien SET LyDoKhongDuyet = NULL WHERE ID_SuKien = :id')
+            ->execute(['id' => $eventId]);
+        $pdo->commit();
         flash('success', 'Đã duyệt sự kiện "' . $event['TenSuKien'] . '".');
         redirect_to(($_POST['from'] ?? '') === 'view' ? $backView : $backList);
         break;
@@ -59,11 +60,12 @@ switch ($action) {
             flash('error', 'Vui lòng nhập lý do từ chối (tối đa 1000 ký tự).');
             redirect_to($backView);
         }
-        $pdo->prepare(
-            "UPDATE sukien
-             SET TrangThaiDuyet = 'rejected', ID_NguoiDuyet = :admin, NgayDuyet = NOW(), LyDoKhongDuyet = :reason
-             WHERE ID = :id"
-        )->execute(['admin' => $adminId, 'reason' => $reason, 'id' => $eventId]);
+        $pdo->beginTransaction();
+        $pdo->prepare("UPDATE sukien SET TrangThaiDuyet = 'rejected' WHERE ID = :id")
+            ->execute(['id' => $eventId]);
+        $pdo->prepare('UPDATE chitiet_sukien SET LyDoKhongDuyet = :reason WHERE ID_SuKien = :id')
+            ->execute(['reason' => $reason, 'id' => $eventId]);
+        $pdo->commit();
         flash('success', 'Đã từ chối sự kiện "' . $event['TenSuKien'] . '".');
         redirect_to($backList);
         break;

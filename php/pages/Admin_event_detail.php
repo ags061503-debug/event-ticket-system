@@ -13,7 +13,8 @@ $inModal = isset($_GET['modal']); // true = chỉ trả về phần ruột để
 
 // ---- 1. Thông tin sự kiện + người tạo + mô tả ----
 $stmt = $pdo->prepare(
-    'SELECT s.*, u.HoTen AS NguoiTao, u.Email AS EmailNguoiTao, c.MoTaChiTiet, c.ThongTinLienHe
+    'SELECT s.*, u.HoTen AS NguoiTao, u.Email AS EmailNguoiTao, c.MoTaChiTiet, c.ThongTinLienHe,
+            c.ThoiGianMoBan, c.ThoiGianDongBan, c.ID_TaiKhoanNganHang, c.LyDoKhongDuyet
      FROM sukien s
      JOIN nguoidung u ON u.ID = s.ID_NguoiTao
      LEFT JOIN chitiet_sukien c ON c.ID_SuKien = s.ID
@@ -32,11 +33,11 @@ if (!$ev) {
 }
 
 // ---- 2. Ảnh, loại vé ----
-$stmt = $pdo->prepare('SELECT DuongDanAnh FROM hinhanh_sukien WHERE ID_SuKien = :id ORDER BY LaAnhBia DESC, ThuTu LIMIT 1');
+$stmt = $pdo->prepare('SELECT DuongDanAnh FROM hinhanh_sukien WHERE ID_SuKien = :id ORDER BY ID LIMIT 1');
 $stmt->execute(['id' => $id]);
 $image = $stmt->fetchColumn() ?: null;
 
-$stmt = $pdo->prepare('SELECT TenLoaiVe, GiaVe, SoLuongPhatHanh, SoLuongDaBan, ThoiGianMoBan, ThoiGianDongBan FROM loaive WHERE ID_SuKien = :id ORDER BY ID');
+$stmt = $pdo->prepare('SELECT TenLoaiVe, GiaVe, SoLuongPhatHanh, SoLuongDaBan FROM loaive WHERE ID_SuKien = :id ORDER BY ID');
 $stmt->execute(['id' => $id]);
 $tickets = $stmt->fetchAll();
 
@@ -48,16 +49,14 @@ if (!empty($ev['ID_TaiKhoanNganHang'])) {
     $bank = $stmt->fetch() ?: null;
 }
 
-// ---- 3. Số vé theo từng trạng thái: confirmed / checked_in / cancelled ----
-$stmt = $pdo->prepare('SELECT TrangThai, COUNT(*) FROM dangkysukien WHERE ID_SuKien = :id GROUP BY TrangThai');
+// ---- 3. Số vé đã đăng ký ----
+$stmt = $pdo->prepare('SELECT COUNT(*) FROM dangkysukien WHERE ID_SuKien = :id');
 $stmt->execute(['id' => $id]);
-// Phép + giữ giá trị của mảng bên TRÁI, nên đặt kết quả truy vấn bên trái, giá trị 0 mặc định bên phải
-$count = $stmt->fetchAll(PDO::FETCH_KEY_PAIR) + ['confirmed' => 0, 'checked_in' => 0, 'cancelled' => 0];
-$joined = $count['confirmed'] + $count['checked_in']; // số người đang giữ chỗ (không tính vé đã hủy)
+$joined = (int) $stmt->fetchColumn();
 
 // ---- 4. Danh sách người đăng ký (50 lượt mới nhất) ----
 $stmt = $pdo->prepare(
-    'SELECT d.MaVe, d.TrangThai, d.NgayDangKy, u.HoTen, u.Email, v.TenLoaiVe
+    'SELECT d.MaVe, d.NgayDangKy, u.HoTen, u.Email, v.TenLoaiVe
      FROM dangkysukien d
      JOIN nguoidung u ON u.ID = d.ID_NguoiDung
      JOIN loaive v ON v.ID = d.ID_LoaiVe

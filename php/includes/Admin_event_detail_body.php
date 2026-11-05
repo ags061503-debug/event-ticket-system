@@ -11,7 +11,6 @@
 /** @var string|null $image        Đường dẫn ảnh bìa (có thể rỗng) */
 /** @var array      $tickets       Danh sách loại vé */
 /** @var array|null $bank          Tài khoản nhận tiền (null nếu miễn phí) */
-/** @var array      $count         Đếm vé theo trạng thái: confirmed, checked_in, cancelled */
 /** @var int        $joined        Số người đã đăng ký */
 /** @var array      $registrations Danh sách đăng ký */
 $money = fn($v): string => $v > 0 ? number_format((float) $v, 0, ',', '.') . ' đ' : 'Miễn phí';
@@ -84,7 +83,6 @@ $money = fn($v): string => $v > 0 ? number_format((float) $v, 0, ',', '.') . ' �
                     <th>Loại vé</th>
                     <th>Giá</th>
                     <th>Đã bán / phát hành</th>
-                    <th>Thời gian bán</th>
                 </tr>
             </thead>
             <tbody>
@@ -93,9 +91,6 @@ $money = fn($v): string => $v > 0 ? number_format((float) $v, 0, ',', '.') . ' �
                         <td><?= h($t['TenLoaiVe']) ?></td>
                         <td><?= $money($t['GiaVe']) ?></td>
                         <td><?= (int) $t['SoLuongDaBan'] ?> / <?= (int) $t['SoLuongPhatHanh'] ?></td>
-                        <td><?= ($t['ThoiGianMoBan'] || $t['ThoiGianDongBan'])
-                                ? h(format_datetime($t['ThoiGianMoBan'])) . ' → ' . h(format_datetime($t['ThoiGianDongBan']))
-                                : 'Theo sự kiện' ?></td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
@@ -126,7 +121,7 @@ $money = fn($v): string => $v > 0 ? number_format((float) $v, 0, ',', '.') . ' �
 </div>
 
 <div class="detail-section">
-    <h4>Người tham dự và trạng thái vé</h4>
+    <h4>Người tham dự</h4>
     <dl class="detail-grid">
         <div>
             <dt>Đã đăng ký / số lượng tối đa</dt>
@@ -135,18 +130,6 @@ $money = fn($v): string => $v > 0 ? number_format((float) $v, 0, ',', '.') . ' �
         <div>
             <dt>Còn trống</dt>
             <dd><?= max(0, (int) $ev['SoLuongToiDa'] - $joined) ?></dd>
-        </div>
-        <div>
-            <dt>Vé đã xác nhận</dt>
-            <dd><?= (int) $count['confirmed'] ?></dd>
-        </div>
-        <div>
-            <dt>Vé đã check-in</dt>
-            <dd><?= (int) $count['checked_in'] ?></dd>
-        </div>
-        <div>
-            <dt>Vé đã hủy</dt>
-            <dd><?= (int) $count['cancelled'] ?></dd>
         </div>
     </dl>
 
@@ -158,13 +141,12 @@ $money = fn($v): string => $v > 0 ? number_format((float) $v, 0, ',', '.') . ' �
                     <th>Người đăng ký</th>
                     <th>Loại vé</th>
                     <th>Ngày đăng ký</th>
-                    <th>Trạng thái</th>
                 </tr>
             </thead>
             <tbody>
                 <?php if (!$registrations): ?>
                     <tr>
-                        <td colspan="5" class="table-empty">Chưa có ai đăng ký.</td>
+                        <td colspan="4" class="table-empty">Chưa có ai đăng ký.</td>
                     </tr>
                 <?php endif; ?>
                 <?php foreach ($registrations as $r): ?>
@@ -176,7 +158,6 @@ $money = fn($v): string => $v > 0 ? number_format((float) $v, 0, ',', '.') . ' �
                         </td>
                         <td><?= h($r['TenLoaiVe']) ?></td>
                         <td><?= h(format_datetime($r['NgayDangKy'])) ?></td>
-                        <td><?= ticket_status_badge($r['TrangThai']) ?></td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>

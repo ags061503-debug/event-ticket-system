@@ -93,10 +93,6 @@ $searchQuery  = isset($_GET['q']) && is_string($_GET['q']) ? $_GET['q'] : '';
                             <i class="fa-solid fa-check"></i>
                             <span>Tiếng Việt</span>
                         </span>
-                        <span class="dropdown__item is-disabled" role="menuitem" aria-disabled="true">
-                            <i class="fa-solid fa-check"></i>
-                            <span>English (sắp ra mắt)</span>
-                        </span>
                     </div>
                 </div>
 

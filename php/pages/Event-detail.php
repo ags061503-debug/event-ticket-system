@@ -26,19 +26,19 @@ $cover = '';
 try {
     $stmt = $pdo->prepare(
         "SELECT s.ID, s.TenSuKien, s.DiaDiem, s.ThoiGianBatDau, s.ThoiGianKetThuc,
-                s.ThoiGianMoBan, s.ThoiGianDongBan, c.MoTaChiTiet, c.ThongTinLienHe
+                c.ThoiGianMoBan, c.ThoiGianDongBan, c.MoTaChiTiet, c.ThongTinLienHe
            FROM sukien s
            LEFT JOIN chitiet_sukien c ON c.ID_SuKien = s.ID
-          WHERE s.ID = :id AND s.TrangThaiDuyet = 'approved' AND s.TrangThai = 'active'"
+          WHERE s.ID = :id AND s.TrangThaiDuyet = 'approved'"
     );
     $stmt->execute(['id' => $id]);
     $event = $stmt->fetch() ?: null;
 
     if ($event) {
         $stmt = $pdo->prepare(
-            "SELECT ID, TenLoaiVe, MoTa, GiaVe, SoLuongPhatHanh, SoLuongDaBan, ThoiGianMoBan, ThoiGianDongBan
+            "SELECT ID, TenLoaiVe, GiaVe, SoLuongPhatHanh, SoLuongDaBan
                FROM loaive
-              WHERE ID_SuKien = :id AND TrangThai = 'active'
+              WHERE ID_SuKien = :id
               ORDER BY GiaVe ASC, ID ASC"
         );
         $stmt->execute(['id' => $id]);
@@ -46,7 +46,7 @@ try {
 
         $stmt = $pdo->prepare(
             "SELECT DuongDanAnh FROM hinhanh_sukien
-              WHERE ID_SuKien = :id ORDER BY LaAnhBia DESC, ThuTu ASC, ID ASC LIMIT 1"
+              WHERE ID_SuKien = :id ORDER BY ID ASC LIMIT 1"
         );
         $stmt->execute(['id' => $id]);
         $path = $stmt->fetchColumn();
@@ -183,9 +183,6 @@ $intro = trim((string) ($event['MoTaChiTiet'] ?? ''));
                             <li class="ed-ticket">
                                 <div class="ed-ticket__main">
                                     <h3><?= $e($t['TenLoaiVe']) ?></h3>
-                                    <?php if (!empty($t['MoTa'])): ?>
-                                        <p><?= nl2br($e($t['MoTa'])) ?></p>
-                                    <?php endif; ?>
                                 </div>
                                 <div class="ed-ticket__side">
                                     <span class="ed-ticket__price">

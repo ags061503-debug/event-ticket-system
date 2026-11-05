@@ -32,13 +32,13 @@ if (!function_exists('ed_money')) {
 
 if (!function_exists('ed_ticket_status')) {
     /**
-     * Trạng thái một loại vé (ưu tiên thời gian của loại vé, không có thì dùng của sự kiện).
+     * Trạng thái một loại vé (theo thời gian bán của sự kiện).
      * Trả về: ['label' => chữ hiển thị, 'cls' => is-on|is-soon|is-off, 'left' => số vé còn, 'onSale' => đang bán?]
      */
     function ed_ticket_status(array $ticket, array $event, DateTime $now): array
     {
-        $open  = $ticket['ThoiGianMoBan']  ?? $event['ThoiGianMoBan'];
-        $close = $ticket['ThoiGianDongBan'] ?? $event['ThoiGianDongBan'];
+        $open  = $event['ThoiGianMoBan'];
+        $close = $event['ThoiGianDongBan'];
         $left  = max(0, (int) $ticket['SoLuongPhatHanh'] - (int) $ticket['SoLuongDaBan']);
 
         if ($left === 0) {
@@ -79,9 +79,11 @@ if (!function_exists('ed_build_order')) {
         }
 
         $stmt = $pdo->prepare(
-            "SELECT ID, TenSuKien, DiaDiem, ThoiGianBatDau, ThoiGianKetThuc, ThoiGianMoBan, ThoiGianDongBan, ID_TaiKhoanNganHang
-               FROM sukien
-              WHERE ID = :id AND TrangThaiDuyet = 'approved' AND TrangThai = 'active'"
+            "SELECT s.ID, s.TenSuKien, s.DiaDiem, s.ThoiGianBatDau, s.ThoiGianKetThuc,
+                    c.ThoiGianMoBan, c.ThoiGianDongBan, c.ID_TaiKhoanNganHang
+               FROM sukien s
+               LEFT JOIN chitiet_sukien c ON c.ID_SuKien = s.ID
+              WHERE s.ID = :id AND s.TrangThaiDuyet = 'approved'"
         );
         $stmt->execute(['id' => $eventId]);
         $event = $stmt->fetch();
@@ -95,9 +97,9 @@ if (!function_exists('ed_build_order')) {
         }
 
         // Khóa dòng vé khi đang thanh toán thật để hai người không mua trùng vé cuối
-        $sql = "SELECT ID, TenLoaiVe, GiaVe, SoLuongPhatHanh, SoLuongDaBan, ThoiGianMoBan, ThoiGianDongBan
+        $sql = "SELECT ID, TenLoaiVe, GiaVe, SoLuongPhatHanh, SoLuongDaBan
                   FROM loaive
-                 WHERE ID = :tid AND ID_SuKien = :eid AND TrangThai = 'active'" . ($lock ? ' FOR UPDATE' : '');
+                 WHERE ID = :tid AND ID_SuKien = :eid" . ($lock ? ' FOR UPDATE' : '');
         $stmt = $pdo->prepare($sql);
 
         $lines = [];

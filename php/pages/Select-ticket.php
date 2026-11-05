@@ -52,18 +52,20 @@ $tickets = [];
 
 try {
     $stmt = $pdo->prepare(
-        "SELECT ID, TenSuKien, DiaDiem, ThoiGianBatDau, ThoiGianKetThuc, ThoiGianMoBan, ThoiGianDongBan
-           FROM sukien
-          WHERE ID = :id AND TrangThaiDuyet = 'approved' AND TrangThai = 'active'"
+        "SELECT s.ID, s.TenSuKien, s.DiaDiem, s.ThoiGianBatDau, s.ThoiGianKetThuc,
+                c.ThoiGianMoBan, c.ThoiGianDongBan
+           FROM sukien s
+           LEFT JOIN chitiet_sukien c ON c.ID_SuKien = s.ID
+          WHERE s.ID = :id AND s.TrangThaiDuyet = 'approved'"
     );
     $stmt->execute(['id' => $id]);
     $event = $stmt->fetch() ?: null;
 
     if ($event) {
         $stmt = $pdo->prepare(
-            "SELECT ID, TenLoaiVe, GiaVe, SoLuongPhatHanh, SoLuongDaBan, ThoiGianMoBan, ThoiGianDongBan
+            "SELECT ID, TenLoaiVe, GiaVe, SoLuongPhatHanh, SoLuongDaBan
                FROM loaive
-              WHERE ID_SuKien = :id AND TrangThai = 'active'
+              WHERE ID_SuKien = :id
               ORDER BY GiaVe ASC, ID ASC"
         );
         $stmt->execute(['id' => $id]);

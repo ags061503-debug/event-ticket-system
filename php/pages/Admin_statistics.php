@@ -91,8 +91,7 @@ $totals = $pdo->query(
         (SELECT COUNT(*) FROM nguoidung WHERE VaiTro = 'admin')               AS admins,
         (SELECT COUNT(*) FROM sukien)                                         AS events,
         (SELECT COUNT(*) FROM sukien WHERE TrangThaiDuyet = 'pending')        AS pending,
-        (SELECT COUNT(*) FROM dangkysukien WHERE TrangThai <> 'cancelled')    AS registrations,
-        (SELECT COUNT(*) FROM dangkysukien WHERE TrangThai = 'cancelled')     AS cancelled"
+        (SELECT COUNT(*) FROM dangkysukien)                                   AS registrations"
 )->fetch();
 
 // ---- 2. Dữ liệu 2 biểu đồ cột ----
@@ -117,11 +116,10 @@ $usersByMonth = monthly_counts(
 );
 
 // ---- 3. Số vé của từng sự kiện đã duyệt ----
-// SUM(điều kiện) đếm số dòng thỏa điều kiện; LEFT JOIN để sự kiện chưa có ai đăng ký vẫn hiện (số 0)
+// LEFT JOIN để sự kiện chưa có ai đăng ký vẫn hiện (số 0)
 $rows = $pdo->query(
     "SELECT s.ID, s.TenSuKien, s.SoLuongToiDa,
-            COALESCE(SUM(d.TrangThai = 'confirmed'), 0)  AS confirmed,
-            COALESCE(SUM(d.TrangThai = 'checked_in'), 0) AS checked_in
+            COUNT(d.ID) AS joined
      FROM sukien s
      LEFT JOIN dangkysukien d ON d.ID_SuKien = s.ID
      WHERE s.TrangThaiDuyet = 'approved'
@@ -183,7 +181,7 @@ require_once __DIR__ . '/../includes/Admin_layout.php';admin_layout_top('Thống
                 <?php endif; ?>
                 <?php foreach ($rows as $r): ?>
                     <?php
-                    $joined  = (int) $r['confirmed'] + (int) $r['checked_in']; // vé đã hủy không giữ chỗ
+                    $joined  = (int) $r['joined'];
                     $percent = $r['SoLuongToiDa'] > 0 ? min(100, round($joined / $r['SoLuongToiDa'] * 100)) : 0;
                     ?>
                     <tr>

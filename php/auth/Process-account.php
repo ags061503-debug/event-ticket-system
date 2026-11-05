@@ -212,7 +212,7 @@ try {
         $avatarValue = null;
     }
 
-    // [BƯỚC 5] Cập nhật database (NgayCapNhat tự cập nhật nhờ ON UPDATE CURRENT_TIMESTAMP)
+    // [BƯỚC 5] Cập nhật database
     $update = $pdo->prepare(
         'UPDATE nguoidung
          SET HoTen = :hoten,

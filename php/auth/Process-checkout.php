@@ -53,8 +53,8 @@ try {
 
     $insert = $pdo->prepare(
         "INSERT INTO dangkysukien
-            (ID_NguoiDung, ID_SuKien, ID_LoaiVe, MaVe, GiaVeTaiThoiDiem, TrangThai, TrangThaiThanhToan, NgayThanhToan)
-         VALUES (:uid, :eid, :tid, :ma, :gia, 'confirmed', 'paid', NOW())"
+            (ID_NguoiDung, ID_SuKien, ID_LoaiVe, MaVe, GiaVeTaiThoiDiem)
+         VALUES (:uid, :eid, :tid, :ma, :gia)"
     );
     $bump = $pdo->prepare('UPDATE loaive SET SoLuongDaBan = SoLuongDaBan + :n WHERE ID = :tid');
 

@@ -167,17 +167,6 @@ function approval_badge(string $status): string
     return '<span class="badge badge-' . $color . '">' . h($text) . '</span>';
 }
 
-function ticket_status_badge(string $status): string
-{
-    $labels = [
-        'confirmed'  => ['Đã xác nhận', 'success'],
-        'checked_in' => ['Đã check-in', 'info'],
-        'cancelled'  => ['Đã hủy', 'danger'],
-    ];
-    [$text, $color] = $labels[$status] ?? [$status, 'muted'];
-    return '<span class="badge badge-' . $color . '">' . h($text) . '</span>';
-}
-
 // Thanh phân trang dạng liên kết. $query: các ô lọc cần giữ lại trên đường link
 function pagination_html(int $page, int $totalPages, array $query = []): string
 {
@@ -263,7 +252,7 @@ function delete_upload(?string $relativePath): void
 function load_editable_event(PDO $pdo, int $eventId, int $userId): array
 {
     $stmt = $pdo->prepare(
-        'SELECT s.*, c.MoTaChiTiet, c.ThongTinLienHe
+        'SELECT s.*, c.MoTaChiTiet, c.ThongTinLienHe, c.ThoiGianMoBan, c.ThoiGianDongBan, c.ID_TaiKhoanNganHang
          FROM sukien s
          LEFT JOIN chitiet_sukien c ON c.ID_SuKien = s.ID
          WHERE s.ID = :id AND s.ID_NguoiTao = :uid'
@@ -290,7 +279,7 @@ function load_editable_event(PDO $pdo, int $eventId, int $userId): array
 // Đường dẫn ảnh bìa của sự kiện (null nếu chưa có ảnh)
 function event_cover_path(PDO $pdo, int $eventId): ?string
 {
-    $stmt = $pdo->prepare('SELECT DuongDanAnh FROM hinhanh_sukien WHERE ID_SuKien = :id ORDER BY LaAnhBia DESC, ThuTu LIMIT 1');
+    $stmt = $pdo->prepare('SELECT DuongDanAnh FROM hinhanh_sukien WHERE ID_SuKien = :id ORDER BY ID LIMIT 1');
     $stmt->execute(['id' => $eventId]);
     return $stmt->fetchColumn() ?: null;
 }

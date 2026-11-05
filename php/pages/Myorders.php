@@ -32,13 +32,6 @@ $timeTabs = [
     'past'     => 'Đã kết thúc',
 ];
 
-// Nhãn + màu của từng trạng thái đơn
-$statusBadges = [
-    'confirmed'  => ['Thành công',  'is-success'],
-    'checked_in' => ['Đã check-in', 'is-checked'],
-    'cancelled'  => ['Đã hủy',      'is-cancelled'],
-];
-
 // Chỉ chấp nhận giá trị nằm trong danh sách cho phép
 $time = (string) ($_GET['time'] ?? 'all');
 if (!isset($timeTabs[$time])) {
@@ -70,7 +63,7 @@ try {
     $orderBy = $time === 'upcoming' ? 's.ThoiGianBatDau ASC' : 's.ThoiGianBatDau DESC';
 
     $stmt = $pdo->prepare(
-        'SELECT d.ID, d.MaVe, d.TrangThai, d.NgayDangKy, d.NgayCheckIn,
+        'SELECT d.ID, d.MaVe, d.NgayDangKy,
                 s.ID AS SuKienID, s.TenSuKien, s.DiaDiem, s.ThoiGianBatDau
          FROM dangkysukien d
          INNER JOIN sukien s ON s.ID = d.ID_SuKien
@@ -132,7 +125,6 @@ require_once __DIR__ . '/../includes/Header.php';
                         <?php foreach ($orders as $order): ?>
                             <?php
                             $eventTime = new DateTimeImmutable((string) $order['ThoiGianBatDau']);
-                            [$badgeLabel, $badgeClass] = $statusBadges[$order['TrangThai']] ?? [(string) $order['TrangThai'], 'is-muted'];
                             ?>
                             <li class="order-card">
                                 <div class="order-date" aria-hidden="true">
@@ -155,8 +147,6 @@ require_once __DIR__ . '/../includes/Header.php';
                                         Mã vé: <span class="order-code"><?= $e($order['MaVe']) ?></span>
                                     </p>
                                 </div>
-
-                                <span class="order-badge <?= $e($badgeClass) ?>"><?= $e($badgeLabel) ?></span>
                             </li>
                         <?php endforeach; ?>
                     </ul>

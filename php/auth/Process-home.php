@@ -6,15 +6,15 @@ $cats = ['music', 'event', 'sport', 'workshop', 'other'];
 $cate = $_GET['cate'] ?? '';
 
 try {
-    $sql = "SELECT s.ID, s.TenSuKien, s.DiaDiem, s.DanhMuc, s.TrangThai,
+    $sql = "SELECT s.ID, s.TenSuKien, s.DiaDiem, s.DanhMuc,
                    s.ThoiGianBatDau AS ThoiGian,
                    (SELECT h.DuongDanAnh FROM hinhanh_sukien h
                      WHERE h.ID_SuKien = s.ID
-                     ORDER BY h.LaAnhBia DESC, h.ThuTu LIMIT 1) AS AnhBia,
+                     ORDER BY h.ID LIMIT 1) AS AnhBia,
                    (SELECT MIN(l.GiaVe) FROM loaive l
-                     WHERE l.ID_SuKien = s.ID AND l.TrangThai = 'active') AS GiaVe
+                     WHERE l.ID_SuKien = s.ID) AS GiaVe
             FROM sukien s
-            WHERE s.TrangThaiDuyet = 'approved' AND s.TrangThai = 'active'";
+            WHERE s.TrangThaiDuyet = 'approved'";
     $params = [];
     if (in_array($cate, $cats, true)) {          // trang Category gửi ?cate=...
         $sql .= " AND s.DanhMuc = :cate";

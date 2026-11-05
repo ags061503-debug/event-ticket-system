@@ -37,7 +37,7 @@ $stmt = $pdo->prepare(
     "SELECT ID, HoTen, Email, SoDienThoai, VaiTro, AnhDaiDien, NgayTao,
             (SELECT COUNT(*) FROM sukien s WHERE s.ID_NguoiTao = nguoidung.ID) AS SoSuKienTao,
             (SELECT COUNT(*) FROM dangkysukien d
-              WHERE d.ID_NguoiDung = nguoidung.ID AND d.TrangThai <> 'cancelled') AS SoVe
+              WHERE d.ID_NguoiDung = nguoidung.ID) AS SoVe
      FROM nguoidung
      $whereSql
      ORDER BY ID DESC

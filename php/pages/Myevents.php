@@ -26,15 +26,11 @@ $fullname  = (string) ($_SESSION['user_name'] ?? '');
 $initial   = avatar_initial($fullname);
 $avatarUrl = avatar_url($base_url, $_SESSION['user_avatar'] ?? null);
 
-// Nhãn + màu cho trạng thái duyệt và trạng thái hoạt động (theo ENUM trong bảng sukien)
+// Nhãn + màu cho trạng thái duyệt (theo ENUM trong bảng sukien)
 $approvalBadges = [
     'pending'  => ['Chờ duyệt',    'is-pending'],
     'approved' => ['Đã duyệt',     'is-success'],
     'rejected' => ['Bị từ chối',   'is-cancelled'],
-];
-$eventBadges = [
-    'active'    => ['Đang hoạt động', 'is-success'],
-    'cancelled' => ['Đã hủy',         'is-cancelled'],
 ];
 
 $events    = [];
@@ -44,13 +40,10 @@ try {
     // Sự kiện do chính người dùng tạo + số người đã đăng ký còn hiệu lực
     $stmt = $pdo->prepare(
         "SELECT s.ID, s.TenSuKien, s.DiaDiem, s.ThoiGianBatDau, s.SoLuongToiDa,
-                s.TrangThaiDuyet, s.TrangThai, s.LyDoKhongDuyet,
-                (SELECT COUNT(*)
-                   FROM dangkysukien d
-                  WHERE d.ID_SuKien = s.ID
-                    AND d.TrangThai IN ('confirmed', 'checked_in')) AS DaDangKy,
-                (SELECT COUNT(*) FROM dangkysukien d2 WHERE d2.ID_SuKien = s.ID) AS TongDangKy
+                s.TrangThaiDuyet, c.LyDoKhongDuyet,
+                (SELECT COUNT(*) FROM dangkysukien d WHERE d.ID_SuKien = s.ID) AS DaDangKy
          FROM sukien s
+         LEFT JOIN chitiet_sukien c ON c.ID_SuKien = s.ID
          WHERE s.ID_NguoiTao = :uid
          ORDER BY s.ThoiGianBatDau DESC, s.ID DESC"
     );
@@ -100,7 +93,6 @@ require_once __DIR__ . '/../includes/Header.php';
                             <?php
                             $eventTime = new DateTimeImmutable((string) $event['ThoiGianBatDau']);
                             [$approvalLabel, $approvalClass] = $approvalBadges[$event['TrangThaiDuyet']] ?? [(string) $event['TrangThaiDuyet'], 'is-muted'];
-                            [$stateLabel, $stateClass]       = $eventBadges[$event['TrangThai']] ?? [(string) $event['TrangThai'], 'is-muted'];
                             ?>
                             <li class="order-card order-card--clickable" data-event-detail="<?= $e($base_url) ?>php/pages/My_event_detail.php?id=<?= (int) $event['ID'] ?>">
                                 <div class="order-date" aria-hidden="true">
@@ -130,7 +122,7 @@ require_once __DIR__ . '/../includes/Header.php';
                                     <?php endif; ?>
 
                                     <?php
-                                    $noRegistrations = (int) $event['TongDangKy'] === 0;          // đã có người đăng ký thì không sửa / xóa được
+                                    $noRegistrations = (int) $event['DaDangKy'] === 0;           // đã có người đăng ký thì không sửa / xóa được
                                     $canEdit         = $noRegistrations && $event['TrangThaiDuyet'] !== 'approved'; // đã duyệt thì không sửa được
                                     ?>
                                     <?php if ($noRegistrations): ?>
@@ -152,7 +144,6 @@ require_once __DIR__ . '/../includes/Header.php';
 
                                 <div class="order-badges">
                                     <span class="order-badge <?= $e($approvalClass) ?>"><?= $e($approvalLabel) ?></span>
-                                    <span class="order-badge <?= $e($stateClass) ?>"><?= $e($stateLabel) ?></span>
                                 </div>
                             </li>
                         <?php endforeach; ?>

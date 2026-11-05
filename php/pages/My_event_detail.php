@@ -19,7 +19,8 @@ if (!isset($_GET['modal'])) {
 $id = (int) ($_GET['id'] ?? 0);
 
 $stmt = $pdo->prepare(
-    'SELECT s.*, c.MoTaChiTiet, c.ThongTinLienHe
+    'SELECT s.*, c.MoTaChiTiet, c.ThongTinLienHe, c.ThoiGianMoBan, c.ThoiGianDongBan,
+            c.ID_TaiKhoanNganHang, c.LyDoKhongDuyet
      FROM sukien s
      LEFT JOIN chitiet_sukien c ON c.ID_SuKien = s.ID
      WHERE s.ID = :id AND s.ID_NguoiTao = :uid'
@@ -33,7 +34,7 @@ if (!$ev) {
 
 $image = event_cover_path($pdo, $id);
 
-$stmt = $pdo->prepare('SELECT TenLoaiVe, GiaVe, SoLuongPhatHanh, SoLuongDaBan, ThoiGianMoBan, ThoiGianDongBan FROM loaive WHERE ID_SuKien = :id ORDER BY ID');
+$stmt = $pdo->prepare('SELECT TenLoaiVe, GiaVe, SoLuongPhatHanh, SoLuongDaBan FROM loaive WHERE ID_SuKien = :id ORDER BY ID');
 $stmt->execute(['id' => $id]);
 $tickets = $stmt->fetchAll();
 
@@ -44,12 +45,11 @@ if (!empty($ev['ID_TaiKhoanNganHang'])) {
     $bank = $stmt->fetch() ?: null;
 }
 
-$stmt = $pdo->prepare("SELECT COUNT(*) FROM dangkysukien WHERE ID_SuKien = :id AND TrangThai IN ('confirmed', 'checked_in')");
+$stmt = $pdo->prepare('SELECT COUNT(*) FROM dangkysukien WHERE ID_SuKien = :id');
 $stmt->execute(['id' => $id]);
 $joined = (int) $stmt->fetchColumn();
 
 $money = fn($v): string => $v > 0 ? number_format((float) $v, 0, ',', '.') . ' đ' : 'Miễn phí';
-$stateLabel = $ev['TrangThai'] === 'cancelled' ? 'Đã hủy' : 'Đang hoạt động';
 ?>
 <div class="modal-head">
     <h3><?= h($ev['TenSuKien']) ?></h3>
@@ -62,7 +62,6 @@ $stateLabel = $ev['TrangThai'] === 'cancelled' ? 'Đã hủy' : 'Đang hoạt đ
 
     <dl class="detail-grid">
         <div><dt>Trạng thái duyệt</dt><dd><?= h(['pending' => 'Chờ duyệt', 'approved' => 'Đã duyệt', 'rejected' => 'Bị từ chối'][$ev['TrangThaiDuyet']] ?? $ev['TrangThaiDuyet']) ?></dd></div>
-        <div><dt>Trạng thái</dt><dd><?= h($stateLabel) ?></dd></div>
         <div><dt>Loại sự kiện</dt><dd><?= h(EVENT_CATEGORIES[$ev['DanhMuc']] ?? $ev['DanhMuc']) ?></dd></div>
         <div><dt>Địa điểm</dt><dd><?= h($ev['DiaDiem']) ?></dd></div>
         <div><dt>Bắt đầu</dt><dd><?= h(format_datetime($ev['ThoiGianBatDau'])) ?></dd></div>
@@ -89,16 +88,13 @@ $stateLabel = $ev['TrangThai'] === 'cancelled' ? 'Đã hủy' : 'Đang hoạt đ
         <h4>Loại vé</h4>
         <div class="detail-table-wrap">
             <table class="detail-table">
-                <thead><tr><th>Loại vé</th><th>Giá</th><th>Đã bán / phát hành</th><th>Thời gian bán</th></tr></thead>
+                <thead><tr><th>Loại vé</th><th>Giá</th><th>Đã bán / phát hành</th></tr></thead>
                 <tbody>
                 <?php foreach ($tickets as $t): ?>
                     <tr>
                         <td><?= h($t['TenLoaiVe']) ?></td>
                         <td><?= $money($t['GiaVe']) ?></td>
                         <td><?= (int) $t['SoLuongDaBan'] ?> / <?= (int) $t['SoLuongPhatHanh'] ?></td>
-                        <td><?= ($t['ThoiGianMoBan'] || $t['ThoiGianDongBan'])
-                                ? h(format_datetime($t['ThoiGianMoBan'])) . ' → ' . h(format_datetime($t['ThoiGianDongBan']))
-                                : 'Theo sự kiện' ?></td>
                     </tr>
                 <?php endforeach; ?>
                 </tbody>

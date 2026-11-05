@@ -40,9 +40,9 @@ $stmt = $pdo->prepare(
     "SELECT s.ID, s.TenSuKien, s.DanhMuc, s.DiaDiem, s.ThoiGianBatDau, s.ThoiGianKetThuc,
             s.SoLuongToiDa, s.TrangThaiDuyet, u.HoTen AS NguoiTao,
             (SELECT COUNT(*) FROM dangkysukien d
-              WHERE d.ID_SuKien = s.ID AND d.TrangThai <> 'cancelled') AS DaDangKy,
+              WHERE d.ID_SuKien = s.ID) AS DaDangKy,
             (SELECT h.DuongDanAnh FROM hinhanh_sukien h
-              WHERE h.ID_SuKien = s.ID ORDER BY h.LaAnhBia DESC, h.ThuTu LIMIT 1) AS Anh
+              WHERE h.ID_SuKien = s.ID ORDER BY h.ID LIMIT 1) AS Anh
      FROM sukien s
      JOIN nguoidung u ON u.ID = s.ID_NguoiTao
      $whereSql

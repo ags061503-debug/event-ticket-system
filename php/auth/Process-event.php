@@ -211,10 +211,10 @@ if (!$errors) {
             'start'    => $start->format('Y-m-d H:i:s'),
             'end'      => $end->format('Y-m-d H:i:s'),
             'capacity' => $capacity,
-            'saleopen' => $saleStart->format('Y-m-d H:i:s'),
-            'saleclose' => $saleEnd->format('Y-m-d H:i:s'),
-            'bank'     => $bankId,
         ];
+        // Phần chi tiết (lưu ở chitiet_sukien): thời gian mở/đóng bán vé và tài khoản nhận tiền
+        $saleOpen  = $saleStart->format('Y-m-d H:i:s');
+        $saleClose = $saleEnd->format('Y-m-d H:i:s');
 
         if ($isEdit) {
             // Sửa xong phải được admin duyệt lại -> đưa về "Chờ duyệt"
@@ -222,36 +222,39 @@ if (!$errors) {
                 "UPDATE sukien
                  SET TenSuKien = :name, DiaDiem = :location, DanhMuc = :category,
                      ThoiGianBatDau = :start, ThoiGianKetThuc = :end, SoLuongToiDa = :capacity,
-                     ThoiGianMoBan = :saleopen, ThoiGianDongBan = :saleclose, ID_TaiKhoanNganHang = :bank,
-                     TrangThaiDuyet = 'pending', LyDoKhongDuyet = NULL, ID_NguoiDuyet = NULL,
-                     NgayDuyet = NULL, NgayCapNhat = NOW()
+                     TrangThaiDuyet = 'pending'
                  WHERE ID = :id AND ID_NguoiTao = :uid"
             )->execute($values + ['id' => $eventId, 'uid' => $userId]);
 
-            // Mô tả và vé được ghi lại từ đầu cho đơn giản
+            // Chi tiết (kèm lý do từ chối cũ) và vé được ghi lại từ đầu cho đơn giản
             $pdo->prepare('DELETE FROM chitiet_sukien WHERE ID_SuKien = :id')->execute(['id' => $eventId]);
             $pdo->prepare('DELETE FROM loaive WHERE ID_SuKien = :id')->execute(['id' => $eventId]);
             $savedId = $eventId;
         } else {
             $pdo->prepare(
                 "INSERT INTO sukien
-                    (TenSuKien, DiaDiem, DanhMuc, ThoiGianBatDau, ThoiGianKetThuc, ThoiGianMoBan, ThoiGianDongBan,
-                     SoLuongToiDa, ID_NguoiTao, ID_TaiKhoanNganHang, TrangThaiDuyet)
-                 VALUES (:name, :location, :category, :start, :end, :saleopen, :saleclose, :capacity, :uid, :bank, 'pending')"
+                    (TenSuKien, DiaDiem, DanhMuc, ThoiGianBatDau, ThoiGianKetThuc, SoLuongToiDa, ID_NguoiTao, TrangThaiDuyet)
+                 VALUES (:name, :location, :category, :start, :end, :capacity, :uid, 'pending')"
             )->execute($values + ['uid' => $userId]);
             $savedId = (int) $pdo->lastInsertId();
         }
 
-        $pdo->prepare('INSERT INTO chitiet_sukien (ID_SuKien, MoTaChiTiet, ThongTinLienHe) VALUES (:id, :description, :contact)')
-            ->execute([
-                'id'          => $savedId,
-                'description' => $form['description'] !== '' ? $form['description'] : null,
-                'contact'     => $form['contact'] !== '' ? $form['contact'] : null,
-            ]);
+        $pdo->prepare(
+            'INSERT INTO chitiet_sukien
+                (ID_SuKien, MoTaChiTiet, ThongTinLienHe, ThoiGianMoBan, ThoiGianDongBan, ID_TaiKhoanNganHang)
+             VALUES (:id, :description, :contact, :saleopen, :saleclose, :bank)'
+        )->execute([
+            'id'          => $savedId,
+            'description' => $form['description'] !== '' ? $form['description'] : null,
+            'contact'     => $form['contact'] !== '' ? $form['contact'] : null,
+            'saleopen'    => $saleOpen,
+            'saleclose'   => $saleClose,
+            'bank'        => $bankId,
+        ]);
 
         $insertTicket = $pdo->prepare(
-            "INSERT INTO loaive (ID_SuKien, TenLoaiVe, GiaVe, SoLuongPhatHanh, TrangThai)
-             VALUES (:id, :name, :price, :qty, 'active')"
+            "INSERT INTO loaive (ID_SuKien, TenLoaiVe, GiaVe, SoLuongPhatHanh)
+             VALUES (:id, :name, :price, :qty)"
         );
         foreach ($form['tickets'] as $t) {
             $insertTicket->execute(['id' => $savedId, 'name' => $t['name'], 'price' => (int) $t['price'], 'qty' => (int) $t['qty']]);
@@ -259,7 +262,7 @@ if (!$errors) {
 
         if ($newImage) {
             $pdo->prepare('DELETE FROM hinhanh_sukien WHERE ID_SuKien = :id')->execute(['id' => $savedId]);
-            $pdo->prepare('INSERT INTO hinhanh_sukien (ID_SuKien, DuongDanAnh, LaAnhBia, ThuTu) VALUES (:id, :path, 1, 0)')
+            $pdo->prepare('INSERT INTO hinhanh_sukien (ID_SuKien, DuongDanAnh) VALUES (:id, :path)')
                 ->execute(['id' => $savedId, 'path' => $newImage]);
         }
 
