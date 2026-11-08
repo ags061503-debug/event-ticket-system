@@ -94,7 +94,8 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: #ffb3c1;
+  background: #0088cc;
+  color: #fff; 
   display: grid;
   place-items: center;
   font-weight: bold;
